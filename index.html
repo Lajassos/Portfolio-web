@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aiman — Organic Social Media Management (Instagram &amp; Facebook)</title>
+  <meta name="description" content="Portfolio of Aiman, an organic Instagram and Facebook social media manager for fashion, beauty, and lifestyle brands.">
+  <meta property="og:title" content="Aiman — Organic Social Media Management">
+  <meta property="og:description" content="Organic Instagram and Facebook strategy, Reels direction, editorial grids, and community management for fashion, beauty, and lifestyle brands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Aiman portfolio">
+    <div class="loader__box">
+      <div class="loader__top">
+        <span class="loader__brand">AIMAN</span>
+        <span class="loader__pct tnum" id="loaderPct">00%</span>
+      </div>
+      <div class="loader__track" id="loaderTrack" aria-hidden="true"></div>
+      <div class="loader__foot">
+        <span class="loader__sprite" id="loaderSprite" aria-hidden="true"></span>
+        <span class="loader__msg" id="loaderMsg">Sequencing the 3×3 grid...</span>
+      </div>
+    </div>
+  </div>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="hdr" id="hdr">
+    <a class="logo" href="#home" aria-label="Aiman — Index">
+      <span class="logo__word" id="hdrBrand">AIMAN</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" data-nav="home">Index</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#formats" data-nav="formats">Formats</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="hdr__cta" href="#contact" data-nav="contact">Inquire <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#home">Index</a>
+      <a href="#work">Work</a>
+      <a href="#formats">Formats</a>
+      <a href="#about">About</a>
+      <a href="#contact">Inquire →</a>
+    </nav>
+    <p class="menu__foot" id="menuFoot">hello@aiman-social.example<br>Instagram &amp; Facebook · 100% Organic</p>
+  </div>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="ftr" id="ftr">
+    <div class="ftr__row">
+      <div class="ftr__pair"><span class="lbl">Platforms</span><span id="ftrPlatforms">Instagram &amp; Facebook (Organic only)</span></div>
+      <div class="ftr__pair"><span class="lbl">Write</span><a class="arrlink" href="#contact" id="ftrEmail">hello@aiman-social.example <span aria-hidden="true">→</span></a></div>
+      <div class="ftr__pair"><span class="lbl">Focus</span><span>Fashion, Beauty &amp; Lifestyle</span></div>
+      <div class="ftr__pair"><span class="lbl">Handle</span><span id="ftrHandle">@aiman.social · Retainers &amp; Audits</span></div>
+    </div>
+    <div class="ftr__base">
+      <span class="muted" id="ftrCopy">Aiman — Independent Organic Social Media Management</span>
+      <span class="ftr__right">
+        <a class="ftr__edit ul" href="#edit" data-nav="edit">Owner Studio</a>
+        <span class="ftr__glyphs" aria-hidden="true">IG · FB · 9:16 · 4:5 · 3×3</span>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox__backdrop" data-lb-close></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <div class="lightbox__meta">
+          <span class="tnum" id="lbCode">FM-01</span>
+          <span aria-hidden="true">·</span>
+          <span id="lbPlatform">Instagram Reels</span>
+          <span aria-hidden="true">·</span>
+          <span class="tnum" id="lbRatio">9:16</span>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" class="lb-btn" id="lbPrev" aria-label="Previous format">← Prev</button>
+          <button type="button" class="lb-btn" id="lbNext" aria-label="Next format">Next →</button>
+          <button type="button" class="lb-btn lb-btn--close" data-lb-close aria-label="Close preview">Close ✕</button>
+        </div>
+      </div>
+      <div class="lightbox__body">
+        <div class="lightbox__stage">
+          <div class="lightbox__frame" id="lbFrame"></div>
+        </div>
+        <div class="lightbox__info">
+          <h2 class="t-d" id="lbTitle">Format Title</h2>
+          <p class="lightbox__desc" id="lbDesc"></p>
+          <dl class="lightbox__specs" id="lbSpecs"></dl>
+          <div class="lightbox__hook">
+            <div class="lbl">Signature Hook &amp; Flow</div>
+            <ol class="lightbox__beats" id="lbBeats"></ol>
+          </div>
+          <a class="arrlink ul" id="lbCaseLink" href="#work">See this format in a campaign <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__lbl" id="cursorLbl"></span></div>
+  <div class="ghosts" id="ghosts" aria-hidden="true"></div>
+  <div class="preview" id="preview" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="plates.js"></script>
+  <script src="media_override.js"></script>
+  <script src="editor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
