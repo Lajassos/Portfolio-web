@@ -967,7 +967,7 @@
           'We are looking for ' + chip('need', st.need, needsList) + ' and would like to begin ' + chip('start', st.start, startsList) + '. ' +
           'Our monthly organic budget is around ' + chip('budget', st.budget, curBudgets) + ' <span class="cur blist" role="group" aria-label="Currency">' + ['USD', 'EUR', 'GBP'].map(function (c) { return '<button type="button" data-cur="' + c + '"' + (c === state.currency ? ' class="is-on"' : '') + '>' + c + '</button>'; }).join('') + '</span>. ' +
           'You can reach me at <span class="fld is-email" data-f="email"><input name="email" type="email" placeholder="email address" autocomplete="email" aria-label="Email address"></span>.' +
-          '<div class="letter__actions"><button type="submit" class="btn-signal">Send brief to ' + esc(brand) + ' →</button><button type="button" class="arrlink ul" id="copyLetter">Copy as plain text <span aria-hidden="true">↗</span></button><span class="muted t-meta">or email ' + esc(D.studio.email) + '</span></div>' +
+          '<div class="letter__actions"><button type="submit" class="btn-signal">Send brief to ' + esc(brand) + ' →</button><button type="button" class="arrlink ul" id="copyLetter">Copy as plain text <span aria-hidden="true">↗</span></button><a class="arrlink ul" href="' + esc(D.studio.linkedin || 'https://www.linkedin.com/in/aimansocial') + '" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><span class="muted t-meta">or email ' + esc(D.studio.email) + '</span></div>' +
         '</form>' +
         '<div class="letter__done" id="letterDone"></div>' +
       '</div></section>' +
