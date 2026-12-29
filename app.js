@@ -1,4 +1,4 @@
-/* AIMAN — Portfolio application controller. Hash router, FLIP work field, Formats Lightbox. */
+/* AIMAN: Portfolio application controller. Hash router, FLIP work field, Formats Lightbox. */
 (function () {
   'use strict';
   var D = window.AIMAN_DATA, MEDIA = window.MEDIA, Plates = window.Plates;
@@ -89,7 +89,7 @@
       var d = D.studio.desks[+el.getAttribute('data-open')];
       if (!d) return;
       var o = isOpen(d);
-      el.textContent = o ? 'Online for active retainers' : 'Away — replies next business morning';
+      el.textContent = o ? 'Online for active retainers' : 'Away, replies next business morning';
     });
   }
   var clockTimer = setInterval(tick, 1000);
@@ -455,7 +455,7 @@
   }
 
   /* =========================================================
-     WORK — Campaign & Retainer Ledger
+     WORK: Campaign & Retainer Ledger
      ========================================================= */
   function allRows() {
     var rows = D.projects.map(function (p) { return { title: p.title, disc: p.disc, sector: p.sector, city: p.city, year: p.year, slug: p.slug, key: p.plates[0] }; });
@@ -560,8 +560,8 @@
       var row = e.target.closest('a.lrow'); if (!row) return;
       if (prev.classList.contains('is-on')) { var r = box.getBoundingClientRect(); state.flipFrom = { slug: row.getAttribute('data-slug'), rect: { left: r.left, top: r.top, width: r.width, height: r.height } }; }
     });
-    ledger.addEventListener('keydown', function (e) { var row = e.target.closest('div.lrow'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toast(row.getAttribute('data-label') + ' — private retainer archive, deck available on request.'); } });
-    ledger.addEventListener('click', function (e) { var row = e.target.closest('div.lrow[data-key]'); if (row) toast(row.getAttribute('data-label') + ' — private retainer archive, deck available on request.'); });
+    ledger.addEventListener('keydown', function (e) { var row = e.target.closest('div.lrow'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toast(row.getAttribute('data-label') + ': private retainer archive, deck available on request.'); } });
+    ledger.addEventListener('click', function (e) { var row = e.target.closest('div.lrow[data-key]'); if (row) toast(row.getAttribute('data-label') + ': private retainer archive, deck available on request.'); });
   }
   function pvLoop() {
     if (!pv.el) { pv.raf = null; return; }
@@ -579,7 +579,7 @@
     view.innerHTML =
       '<section class="fmt-head wrap grid12">' +
         '<div class="fmt-head__l"><div class="lbl">Organic Playbook</div><h1 class="t-xl" style="margin-top:14px">Formats &amp; Reels</h1></div>' +
-        '<div class="fmt-head__r"><p class="t-d">Repeatable organic Instagram and Facebook formats for fashion, beauty, and lifestyle brands, built around watch-time, saves, and real replies.</p>' +
+        '<div class="fmt-head__r"><p class="t-d">Repeatable organic Instagram and Facebook formats for fashion, beauty, and lifestyle brands, built around watch time, saves, and real replies.</p>' +
         '<div class="fmt-filters blist" role="group" aria-label="Filter formats by platform">' +
         cats.map(function (c) {
           var cnt = c === 'All' ? list.length : list.filter(function (x) { return x.category === c; }).length;
@@ -946,13 +946,13 @@
   }
 
   /* =========================================================
-     CONTACT — Interactive Organic Retainer Letter
+     CONTACT: Interactive Organic Retainer Letter
      ========================================================= */
   function renderContact() {
     var L = D.letter, st = state.letter, desks = D.studio.desks, brand = D.studio.name || 'Aiman';
     var needsList = (L.needs && L.needs.length) ? L.needs : ['full organic Instagram & Facebook management'];
     var startsList = (L.starts && L.starts.length) ? L.starts : ['next month'];
-    var curBudgets = (L.budgets && L.budgets[state.currency] && L.budgets[state.currency].length) ? L.budgets[state.currency] : ['$2.5k–4k / mo'];
+    var curBudgets = (L.budgets && L.budgets[state.currency] && L.budgets[state.currency].length) ? L.budgets[state.currency] : ['$2.5k to $4k / mo'];
     st.need = st.need % needsList.length;
     st.start = st.start % startsList.length;
     st.budget = st.budget % curBudgets.length;
@@ -1001,7 +1001,7 @@
         rollChip($('[data-chip="budget"]', form), nextBudgets[st.budget], 'budget');
       });
     });
-    $('#copyLetter').addEventListener('click', function () { copy(letterText(form), 'Brief copied — paste it into any email or DM'); });
+    $('#copyLetter').addEventListener('click', function () { copy(letterText(form), 'Brief copied. Paste it into any email or DM'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = [];
@@ -1036,7 +1036,7 @@
     var L = D.letter, st = state.letter, brand = D.studio.name || 'Aiman';
     var needVal = (L.needs && L.needs[st.need]) || 'organic social media management';
     var startVal = (L.starts && L.starts[st.start]) || 'next month';
-    var budVal = (L.budgets && L.budgets[state.currency] && L.budgets[state.currency][st.budget]) || '$2.5k–4k / mo';
+    var budVal = (L.budgets && L.budgets[state.currency] && L.budgets[state.currency][st.budget]) || '$2.5k to $4k / mo';
     return 'Hello ' + brand + ',\n\nMy name is ' + (fv(form, 'name').value.trim() || '[name]') + ' from ' + (fv(form, 'org').value.trim() || '[brand / handle]') + '. We are looking for ' + needVal + ' and would like to begin ' + startVal + '. Our monthly organic budget is around ' + budVal + '. You can reach me at ' + (fv(form, 'email').value.trim() || '[email]') + '.\n';
   }
   function fileLetter(form) {
@@ -1138,14 +1138,14 @@
   }
   function titleFor(r) {
     var brand = (D.studio && D.studio.name) || 'Aiman';
-    if (r.name === 'case') { var p = byslug(r.slug); return (p ? p.title + ' — ' : '') + brand; }
+    if (r.name === 'case') { var p = byslug(r.slug); return (p ? p.title + ' | ' : '') + brand; }
     return {
-      home: brand + ' — Organic Social Media Management (Instagram & Facebook)',
-      work: 'All Organic Accounts — ' + brand,
-      formats: 'Content Formats & Reels Gallery — ' + brand,
-      about: 'About — ' + brand,
-      contact: 'Inquire — ' + brand,
-      edit: 'Owner Studio — ' + brand
+      home: brand + ' | Organic Social Media Management (Instagram & Facebook)',
+      work: 'All Organic Accounts | ' + brand,
+      formats: 'Content Formats & Reels Gallery | ' + brand,
+      about: 'About | ' + brand,
+      contact: 'Inquire | ' + brand,
+      edit: 'Owner Studio | ' + brand
     }[r.name];
   }
 
