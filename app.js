@@ -480,7 +480,7 @@
       return '<button type="button" data-sort="' + s + '"' + (state.sort === s ? ' class="is-on"' : '') + '>' + s + '</button>';
     }).join('');
     view.innerHTML =
-      '<section class="whead grid12"><div class="whead__t"><h1 class="t-d">All organic accounts' + sup(rows.length) + '</h1></div>' +
+      '<section class="whead grid12"><div class="whead__t"><h1 class="t-d">Selected organic accounts' + sup(rows.length) + '</h1></div>' +
       '<p class="whead__d t-d">Fashion, beauty, and lifestyle brands managed organically across Instagram and Facebook. Six campaigns are documented in full; six more live in the retainer archive.</p></section>' +
       '<div class="wbar grid12"><div class="wbar__f blist" role="group" aria-label="Discipline">' + filters + '</div>' +
       '<div class="wbar__s blist" role="group" aria-label="Sort"><span class="muted">Sort</span>' + sorts + '</div></div>' +
@@ -963,7 +963,7 @@
       '<section class="khead grid12"><h1 class="khead__t t-d">Tell me about your brand. Let’s plan your organic Instagram &amp; Facebook growth.</h1>' +
         '<p class="khead__s muted">' + esc(D.studio.availability) + '</p></section>' +
       '<section class="letter grid12" id="letter"><div class="sec__lbl">Retainer Brief</div><div class="letter__body">' +
-        '<form class="letter__text" id="letterForm" novalidate>Hello ' + esc(brand) + ', my name is <span class="fld" data-f="name"><input name="name" placeholder="your name" autocomplete="name" aria-label="Your name"></span> from <span class="fld" data-f="org"><input name="org" placeholder="brand / @handle" autocomplete="organization" aria-label="Brand or social handle"></span>. ' +
+        '<form class="letter__text" id="letterForm" novalidate><input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">Hello ' + esc(brand) + ', my name is <span class="fld" data-f="name"><input name="name" placeholder="your name" autocomplete="name" aria-label="Your name"></span> from <span class="fld" data-f="org"><input name="org" placeholder="brand / @handle" autocomplete="organization" aria-label="Brand or social handle"></span>. ' +
           'We are looking for ' + chip('need', st.need, needsList) + ' and would like to begin ' + chip('start', st.start, startsList) + '. ' +
           'Our monthly organic budget is around ' + chip('budget', st.budget, curBudgets) + ' <span class="cur blist" role="group" aria-label="Currency">' + ['USD', 'EUR', 'GBP'].map(function (c) { return '<button type="button" data-cur="' + c + '"' + (c === state.currency ? ' class="is-on"' : '') + '>' + c + '</button>'; }).join('') + '</span>. ' +
           'You can reach me at <span class="fld is-email" data-f="email"><input name="email" type="email" placeholder="email address" autocomplete="email" aria-label="Email address"></span>.' +
@@ -1155,7 +1155,8 @@
   function runLoader(onDone) {
     var el = $('#loader');
     if (!el) { onDone(); return; }
-    if (parse().name === 'edit') {
+    var seenLoader = false; try { seenLoader = sessionStorage.getItem('aiman_seen_loader') === '1'; } catch (e) {}
+    if (parse().name === 'edit' || seenLoader) {
       if (el.parentNode) el.parentNode.removeChild(el);
       onDone();
       return;
@@ -1230,7 +1231,8 @@
     if (RM) { drawSprite(4); finish(); return; }
     drawSprite(0);
     var step = 0;
-    var delays = [80, 65, 70, 95, 60, 65, 75, 100, 60, 65, 75, 95, 60, 65, 80, 95, 60, 65, 75, 80];
+    try { sessionStorage.setItem('aiman_seen_loader', '1'); } catch (e) {}
+    var delays = [32, 28, 30, 38, 26, 28, 32, 40, 26, 28, 32, 38, 26, 28, 32, 38, 26, 28, 30, 34];
     function advance() {
       if (finished) return;
       step++;
