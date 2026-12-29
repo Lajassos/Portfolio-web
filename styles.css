@@ -4,7 +4,7 @@
   --surface: #E6C1EC;
   --ink: #171111;
   --ink-2: #3A2C3C;
-  --ink-3: #5C4960;
+  --ink-3: #4B3A4E;
   --rule: rgba(23, 17, 17, 0.24);
   --placeholder: #CBB0D0;
   --signal: #171111;
@@ -42,6 +42,7 @@ ul, ol { list-style: none; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--white); padding: 6px 10px; }
 .skip:focus { left: 8px; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 .t-d { font-size: var(--fs-d); line-height: 1.1; letter-spacing: -0.008em; text-wrap: balance; }
 .t-xl { font-size: var(--fs-xl); line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance; overflow-wrap: break-word; }
