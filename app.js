@@ -296,7 +296,7 @@
         '<div class="caps rv">' + D.services.map(function (s, i) {
           return '<div class="caps__row"><div class="caps__k t-d">' + esc(s.label) + '</div><div class="caps__v">' + esc(s.items.join(' · ')) + '</div><div class="caps__n">0' + (i + 1) + '</div></div>';
         }).join('') + '</div>' +
-        '<div class="grid12"><p class="caps__note rv">Scope note: Every organic social media management discipline on Instagram and Facebook is covered — strictly zero paid media buying or ad management.</p></div>' +
+        '<div class="grid12"><p class="caps__note rv">Scope note: Every organic Instagram and Facebook service is covered. Paid media buying and ad management are not included.</p></div>' +
       '</section>' +
       '<section class="cta"><p class="t-d rv">' + esc(D.studio.homeCta || '') + '</p>' +
         '<a class="btn-signal rv" href="#contact">Inquire about a retainer →</a></section>';
@@ -579,7 +579,7 @@
     view.innerHTML =
       '<section class="fmt-head wrap grid12">' +
         '<div class="fmt-head__l"><div class="lbl">Organic Playbook</div><h1 class="t-xl" style="margin-top:14px">Formats &amp; Reels</h1></div>' +
-        '<div class="fmt-head__r"><p class="t-d">Repeatable organic Instagram and Facebook formats built for fashion, beauty, and lifestyle brands — engineered for watch-time, saves, and human replies.</p>' +
+        '<div class="fmt-head__r"><p class="t-d">Repeatable organic Instagram and Facebook formats for fashion, beauty, and lifestyle brands, built around watch-time, saves, and real replies.</p>' +
         '<div class="fmt-filters blist" role="group" aria-label="Filter formats by platform">' +
         cats.map(function (c) {
           var cnt = c === 'All' ? list.length : list.filter(function (x) { return x.category === c; }).length;
@@ -891,7 +891,7 @@
         '<div class="ahead__p" data-key="studio-desk"></div><div class="ahead__cap">' + esc(D.studio.deskCaption || '') + '</div></section>' +
       '<section class="pillars"><div class="grid12" style="margin-bottom:22px"><div class="sec__lbl rv" style="grid-column:1/-1">Principles</div></div><div class="grid12">' +
         D.pillars.map(function (p) { return '<article class="rv"><div class="pn">' + esc(p.n) + '</div><h3 class="t-d">' + esc(p.title) + '</h3><p>' + esc(p.body) + '</p></article>'; }).join('') + '</div></section>' +
-      '<section class="mono-sec grid12"><div class="sec__lbl rv">Monogram</div><div class="mono-txt rv"><p>Every organic profile is built cell by cell — nine grid tiles at a time, paced for visual calm and instant recognition.</p><p class="muted">Move across the AM grid to illuminate the studio mark.</p></div>' +
+      '<section class="mono-sec grid12"><div class="sec__lbl rv">Monogram</div><div class="mono-txt rv"><p>Every organic profile is built nine grid tiles at a time so the feed feels calm and easy to recognize.</p><p class="muted">Move across the AM grid to illuminate the studio mark.</p></div>' +
         '<div class="mono-cv rv" id="monoCv" data-cursor="Grid"><canvas aria-label="Interactive monogram AM for Aiman"></canvas></div></section>' +
       '<section class="aledger"><div class="grid12" style="margin-bottom:22px"><div class="sec__lbl rv" style="grid-column:1/-1">Milestones</div></div><div class="ledger rv" id="aled">' +
         '<div class="lrow lrow--head"><span class="a-y">Year</span><span class="a-e">Milestone</span><span class="a-p">Focus</span></div>' +
