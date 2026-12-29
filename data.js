@@ -9,11 +9,11 @@
     email: 'hello@aiman-social.example',
     line: 'Organic Instagram & Facebook management, Reels direction, and community building for fashion, beauty, and lifestyle brands.',
     platforms: 'Instagram & Facebook · 100% Organic (No Paid Ads)',
-    approachStatement: 'Organic social should feel like an editorial magazine people genuinely want in their feed — never a loud ad funnel. I manage Instagram and Facebook end to end for fashion, beauty, and lifestyle brands, pairing disciplined visual grids and hook-first Reels with warm daily community care.',
-    homeCta: 'Ready to build an Instagram and Facebook presence people actually save, share, and buy from organically?',
-    aboutBio: 'Most fashion, beauty, and lifestyle brands do not have a reach problem — they have a clarity and consistency problem. I run Instagram and Facebook completely organically: shaping your visual grid, directing saveable Reels and carousels, and answering your community with genuine human warmth.',
-    aboutCredit: 'Aiman — Independent Social Media Manager. Dedicated 100% to organic growth on Instagram and Facebook (no paid ad buying).',
-    deskCaption: 'Studio desk — linen moodboards, colour swatches, and monthly grid proofs.',
+    approachStatement: 'Organic social should feel like a magazine people actually want to open in their feed. I manage Instagram and Facebook end to end for fashion, beauty, and lifestyle brands, combining planned visual grids, hook-first Reels, and daily human replies.',
+    homeCta: 'Want an Instagram and Facebook presence that people save, share, and buy from organically?',
+    aboutBio: 'When fashion, beauty, and lifestyle brands stall on social, the issue is usually unclear messaging and an uneven posting schedule. I run Instagram and Facebook completely organically, shaping the visual grid, directing Reels and carousels people save, and replying to your community personally.',
+    aboutCredit: 'Aiman, Independent Social Media Manager. Focused 100% on organic growth across Instagram and Facebook, with no paid ad buying.',
+    deskCaption: 'Studio desk with linen moodboards, colour swatches, and monthly grid proofs.',
     desks: [
       { city: 'Primary Desk', code: 'UTC', tz: 'Europe/London', coords: 'Instagram & Facebook · Remote Worldwide', address: 'Retainers, monthly calendars & live community hours', hours: [9, 18] },
       { city: 'Client Syncs', code: 'EST', tz: 'America/New_York', coords: 'Fashion · Beauty · Lifestyle Brands', address: 'Weekly Reels reviews, DM playbooks & monthly reports', hours: [9, 17] }
@@ -47,8 +47,8 @@
       motif: 'sora',
       layout: 'A',
       kpiTag: '+214% organic reach · 4.9% save rate · $0 ad spend',
-      lede: 'Rebuilding an independent linen tailoring label around unhurried 9:16 Reels and saveable styling carousels.',
-      summary: 'Full organic Instagram and Facebook management, monthly content direction, and editorial grid architecture for a minimalist resortwear house.',
+      lede: 'Rebuilding an independent linen tailoring label around calm 9:16 Reels and styling carousels people save.',
+      summary: 'Full organic Instagram and Facebook management, monthly content direction, and grid planning for a minimalist resortwear house.',
       meta: {
         role: 'Strategy, Reels direction, grid & copy',
         team: 'Aiman (Lead SMM) with in-house photographer',
@@ -59,20 +59,20 @@
         {
           label: 'Brief',
           body: [
-            'Atelier Sora had exquisite garment photography sitting unused on hard drives while their Instagram grid posted sporadically around sales. Reach had stalled below 2,000 accounts per post, and their Facebook Page had gone silent for eight months.'
+            'Atelier Sora had strong garment photography sitting unused on hard drives while they only posted on Instagram around sales. Reach had dropped below 2,000 accounts per post, and their Facebook Page had been inactive for eight months.'
           ]
         },
         {
           label: 'Approach',
           body: [
-            'We replaced product-only catalog drops with a disciplined weekly cadence: two founder-led tailoring Reels showing drape and fabric movement, two 4:5 styling carousels engineered for saves, and structured Facebook albums that spoke directly to returning collectors.',
-            'Every caption was rewritten as a short garment note — listing fabric weight, styling pairings, and care tips — turning passive scrollers into active savers and DM shoppers.'
+            'We replaced product-only catalog drops with a steady weekly schedule: two founder-led tailoring Reels showing drape and fabric movement, two 4:5 styling carousels built for saves, and Facebook albums written for returning collectors.',
+            'We rewrote every caption as a short garment note with fabric weight, styling pairings, and care tips so people had a reason to save the post or message about sizing.'
           ]
         },
         {
           label: 'System',
           body: [
-            'A rolling 30-day Notion content calendar paired with a 3×3 visual grid rhythm (wide architectural frame, close-up linen texture, motion Reel cover) kept both platforms consistent without burning out the atelier team.'
+            'A rolling 30-day Notion content calendar and a 3×3 visual grid pattern (wide architectural frame, close-up linen texture, motion Reel cover) kept both platforms consistent without overwhelming the studio team.'
           ]
         }
       ],
@@ -84,7 +84,7 @@
         name: 'Caption & Hook Voice — Atelier Sora',
         glyph: '3 Ways',
         set: 'IG REEL HOOK · CAROUSEL SLIDE 01 · FB GARMENT NOTE',
-        sample: 'How 240gsm Belgian linen holds its shoulder line after six hours of travel — three pairings from the SS25 rack.'
+        sample: 'How 240gsm Belgian linen holds its shoulder line after six hours of travel: three pairings from the SS25 rack.'
       },
       swatches: [
         { name: 'Travertine', hex: '#E8E2D6' },
@@ -109,37 +109,37 @@
           featured: ['Instagram Reels', '4:5 Styling Carousels', 'Facebook Lookbook Albums'],
           yearLabel: '2025 Retainer',
           label: 'Positioning',
-          thesis: 'Turning quiet architectural tailoring into repeatable organic discovery by letting fabric motion lead the first two seconds of every Reel.',
+          thesis: 'Growing organic discovery for a tailoring label by leading the first two seconds of every Reel with real fabric movement.',
           cols: [
             {
               title: 'Motion Before Static',
-              body: 'Static lookbook frames rarely escape existing followers. Opening every weekly drop with a 7-second natural-light garment movement Reel expanded non-follower reach to 71%.'
+              body: 'Static lookbook frames rarely reach past existing followers. Opening each weekly drop with a 7-second natural-light garment movement Reel pushed non-follower reach to 71%.'
             },
             {
               title: 'Saveable Wardrobe Math',
-              body: 'Each 4:5 carousel broke down one hero jacket across five everyday pairings, lifting saves per post from 19 to over 420 organically.'
+              body: 'Each 4:5 carousel styled one jacket five different ways for everyday wear, lifting saves per post from 19 to over 420.'
             }
           ]
         },
         trio: {
-          headline: 'Building an unmistakable organic fashion presence across Instagram and Facebook without running a single boosted post',
+          headline: 'Growing an organic fashion presence across Instagram and Facebook without boosting a single post',
           kicker: ['Atelier Sora', 'Fashion · Tailoring', 'Organic Retainer 2025'],
-          context: 'Independent slow-fashion brands often feel pressured into expensive ad funnels just to keep seasonal collections visible.',
-          challenge: 'Rebuild organic discovery, elevate visual consistency across both Instagram and Facebook, and convert Story replies into showroom appointments.',
+          context: 'Independent slow-fashion brands often feel pushed into expensive ads just to keep seasonal collections visible.',
+          challenge: 'Rebuild organic discovery, make Instagram and Facebook look and feel consistent, and turn Story replies into showroom appointments.',
           work: ['Full Account Audit & Bio SEO', 'Monthly 30-Day Content Calendar', 'Reels Shot Lists & Cut Direction', '4:5 Carousel Editorial Layouts', 'Facebook Collection Storytelling', 'Daily DM & Comment Care']
         },
         trifold: {
           title: 'The nine-tile rhythm',
           body: [
-            'Before publishing a single frame, we plan nine Instagram tiles together so light direction, negative space, and fabric tone breathe across the profile.',
-            'Facebook posts mirror the weekly editorial anchor with longer garment provenance stories and direct sizing Q&A in the comments.',
-            'Weekly Story sequences close the loop with two-tap fit polls and effortless DM keyword prompts handled by hand.'
+            'Before posting anything, we map nine Instagram tiles together so the lighting, open space, and fabric tones balance across the grid.',
+            'Facebook posts follow the same weekly collection focus, with longer notes on fabric origin and direct sizing Q&A in the comments.',
+            'Weekly Story sequences wrap up the week with quick fit polls and DM prompts answered by hand.'
           ],
-          pull: 'When a fashion grid reads like an editorial magazine, followers treat every drop like an issue worth saving.',
+          pull: 'When a fashion grid reads like a magazine, followers save each drop instead of scrolling past it.',
           notes: [
             '4 Reels, 3 editorial carousels, and daily Stories published every week on Instagram.',
             'Cross-adapted native Facebook posts written specifically for longer reading time.',
-            'Zero stock audio trends — paired strictly with calm studio ambient & voiceover.',
+            'No trending stock audio; Reels used calm studio ambient sound and voiceover only.',
             'Instagram bio & alt-text optimized for organic search around linen tailoring.',
             'Manual DM styling replies answered within 3 business hours during launch weeks.',
             'Monthly reporting deck tracking saves, shares, watch-time retention, and DM leads.'
@@ -148,7 +148,7 @@
         spread: {
           range: '01—09 mo',
           title: 'Organic Discovery Without Discount Noise',
-          abstract: 'Notes from nine months managing Atelier Sora across Instagram and Facebook — proving that deliberate pacing and editorial taste outperform daily trend-chasing.',
+          abstract: 'Notes from nine months managing Atelier Sora on Instagram and Facebook, where steady pacing and clear art direction outperformed daily trend-chasing.',
           notes: [
             '1  Average 3-second Reel hold rate climbed from 41% to 74% after shifting to movement openers.',
             '2  Facebook Page organic link clicks tripled once catalog links moved from captions into first-comment styling notes.'
@@ -159,8 +159,8 @@
           ],
           keywords: ['Organic Fashion Social', 'Instagram Reels', '3×3 Grid System', 'Facebook Page', 'Zero Paid Ads'],
           essay: [
-            'Most fashion accounts fail organically because every post asks for a sale before giving the viewer a reason to linger. By shifting 70% of the calendar into tactile fabric studies, studio fittings, and pairing guides, Atelier Sora became a reference account rather than a storefront.',
-            'Over three quarters, organic non-follower impressions grew 214% and seasonal capsules sold through waitlists gathered entirely from Instagram Stories and Facebook community replies.'
+            'Most fashion accounts struggle organically when every post pushes a sale before giving people a reason to stop. Moving 70% of the calendar to fabric studies, studio fittings, and styling guides gave followers something to bookmark and return to.',
+            'Over three quarters, organic non-follower impressions grew 214%, and seasonal capsules sold through waitlists built from Instagram Stories and Facebook comment threads.'
           ],
           folio: 'Campaign Note 01',
           codeTitle: 'Atelier Sora, SS25',
@@ -182,7 +182,7 @@
       layout: 'B',
       kpiTag: '1.8M organic Reel views · 3.4k FB Club members',
       lede: 'Growing a botanical skincare community across Instagram Reels and a high-trust Facebook Ritual Club.',
-      summary: 'Organic strategy, ingredient-education Reels, and daily Facebook Group & Instagram DM community management for a clean skincare studio.',
+      summary: 'Organic strategy, ingredient-education Reels, and daily Facebook Group and Instagram DM management for a clean skincare studio.',
       meta: {
         role: 'Strategy, community & FB Group lead',
         team: 'Aiman (Lead SMM), Brand Founder',
@@ -193,20 +193,20 @@
         {
           label: 'Brief',
           body: [
-            'Verve Botanical launched with three hero botanical serums and a loyal word-of-mouth following, but struggled to explain active-ingredient routines on social media without sounding overly clinical or salesy.'
+            'Verve Botanical launched with three botanical serums and strong word of mouth, but had trouble explaining active-ingredient routines on social media without sounding clinical or pushy.'
           ]
         },
         {
           label: 'Approach',
           body: [
-            'We turned customer skin questions from DMs directly into our weekly content engine: 30-second ingredient myth-buster Reels on Instagram paired with weekly routine check-in threads inside a dedicated Facebook Ritual Club.',
-            'Instead of automated bot replies, every comment and DM received a calm, human routine recommendation — turning one-time serum buyers into vocal community advocates.'
+            'We pulled real customer skin questions from DMs straight into the weekly calendar: 30-second ingredient Reels on Instagram and weekly routine check-in threads inside a dedicated Facebook Ritual Club.',
+            'Every comment and DM got a real, personal routine recommendation instead of a bot reply, which kept first-time buyers coming back to share their results.'
           ]
         },
         {
           label: 'System',
           body: [
-            'A shared DM Question Bank feeds next month’s Reels scripts, carousel infographics, and Friday Facebook AMA threads — creating a self-sustaining organic content loop.'
+            'A shared DM Question Bank feeds the next month’s Reels scripts, carousel guides, and Friday Facebook AMA threads so topics always come from real buyers.'
           ]
         }
       ],
@@ -218,7 +218,7 @@
         name: 'Routine Education Hook — Verve Botanical',
         glyph: 'AM / PM',
         set: 'REEL OPENER · FB GROUP PROMPT · DM ROUTINE CARD',
-        sample: 'Why applying botanical oil onto completely dry skin wastes half the bottle — the 15-second damp-skin reset.'
+        sample: 'Why applying botanical oil to dry skin wastes half the bottle: the 15-second damp-skin reset.'
       },
       swatches: [
         { name: 'Amber Glass', hex: '#8F5320' },
@@ -243,7 +243,7 @@
           featured: ['Facebook Ritual Club', 'Instagram Routine Reels', 'Saveable Layering Guides'],
           yearLabel: '2025 Retainer',
           label: 'Community',
-          thesis: 'Turning real skincare DM questions into a high-retention Instagram Reels library and a peer-led Facebook Ritual Club.',
+          thesis: 'Using real skincare DM questions to build a practical Instagram Reels library and a peer-led Facebook Ritual Club.',
           cols: [
             {
               title: 'Inbox as Editorial Desk',
@@ -251,27 +251,27 @@
             },
             {
               title: 'Retention Over Hype',
-              body: 'Beauty buyers replenish every 60 to 90 days. Consistent organic education kept Verve top-of-mind right when bottles ran empty.'
+              body: 'Skincare buyers restock every 60 to 90 days. Regular routine education kept Verve familiar right when bottles ran low.'
             }
           ]
         },
         trio: {
-          headline: 'Building organic skincare trust on Instagram and Facebook through clear routines and genuine daily conversation',
+          headline: 'Building skincare trust on Instagram and Facebook through clear routines and daily replies',
           kicker: ['Verve Botanical', 'Clean Beauty · Skincare', 'Organic Retainer 2025'],
-          context: 'Clean beauty feeds are crowded with loud claims and paid influencer blitzes that erode long-term customer trust.',
-          challenge: 'Educate first-time buyers on gentle layering routines, nurture repeat refills organically, and make Facebook a genuine community hub.',
+          context: 'Clean beauty feeds are crowded with loud claims and paid influencer pushes that make buyers skeptical.',
+          challenge: 'Teach first-time buyers gentle layering routines, encourage repeat refills organically, and build an active Facebook community.',
           work: ['DM Question-to-Content System', 'Facebook Ritual Club Launch', 'Texture & Dropper Reel Templates', '4:5 Ingredient Cheat-Sheet Carousels', 'Daily Comment & DM Triage', 'Monthly Retention Reporting']
         },
         trifold: {
           title: 'Inside the Ritual Club loop',
           body: [
-            'Every Monday inside Facebook, a structured skin-diary check-in thread invites members to share weather shifts and routine tweaks.',
-            'Top questions get answered in Wednesday Instagram Reels using macro dropper footage and clean Swiss-inspired on-screen captions.',
-            'By Friday, a 5-slide Instagram carousel summarises the takeaway so followers can save it straight to their skincare folder.'
+            'Every Monday in the Facebook Group, a skin-diary check-in thread lets members share weather changes and routine tweaks.',
+            'The most common questions become Wednesday Instagram Reels with close-up dropper footage and clean on-screen text.',
+            'On Friday, a 5-slide Instagram carousel sums up the routine so followers can save it for later.'
           ],
-          pull: 'Every question answered thoughtfully in the comments becomes next week’s highest-saving organic post.',
+          pull: 'A good answer in the comments often turns into next week’s most saved post.',
           notes: [
-            'Zero paid boost or giveaway loops — 100% organic audience compounding.',
+            'No paid boosts or giveaway loops; growth came 100% organically.',
             'Facebook Group grew from 0 to 3,400 verified members via Story invites & packaging inserts.',
             'Average Reel completion rate hit 61% across 20–30 second routine explainers.',
             'DM response SLA held under 2 hours Mon–Fri with bespoke routine cards.',
@@ -282,7 +282,7 @@
         spread: {
           range: '1.8M views',
           title: 'The Inbox-First Organic Skincare Engine',
-          abstract: 'How mapping daily Instagram DMs and Facebook Group discussions eliminated creative guesswork and delivered 1.8 million organic views over twelve months.',
+          abstract: 'How tracking daily Instagram DMs and Facebook Group threads removed topic guesswork and brought in 1.8 million organic views over twelve months.',
           notes: [
             '1  DM-sourced topics outperformed generic trend audio by 3.1× on saves and shares.',
             '2  Facebook Group weekly active participation averaged 64% across all 52 weeks.'
@@ -293,8 +293,8 @@
           ],
           keywords: ['Clean Beauty Social', 'Facebook Group', 'Instagram Reels', 'DM Management', 'Organic Growth'],
           essay: [
-            'Skincare customers rarely convert from a single flashy reel; they convert after watching three calm explanations and seeing real replies in the comments. Our work focused on making Verve’s Instagram and Facebook feel like an approachable studio consultation.',
-            'Because we never relied on paid reach, every follower earned stayed engaged — giving Verve predictable organic launch spikes every time a new botanical mist released.'
+            'Skincare buyers rarely purchase after one flashy Reel. They usually watch a few clear explanations and read real replies in the comments first. We shaped Verve’s Instagram and Facebook to feel like an honest studio consultation.',
+            'Because the audience grew without paid reach, followers stayed active and gave Verve reliable organic launch spikes whenever a new botanical mist dropped.'
           ],
           folio: 'Campaign Note 02',
           codeTitle: 'Verve Botanical',
@@ -315,7 +315,7 @@
       motif: 'sable',
       layout: 'C',
       kpiTag: '+186% profile visits · 3.2× Story replies',
-      lede: 'Translating scent notes into atmospheric Instagram Story arcs, macro Reels, and collectible carousel essays.',
+      lede: 'Translating fragrance notes into calm Instagram Story arcs, close-up Reels, and carousel guides.',
       summary: 'Visual grid curation, short-form sensory Reels, Story launch sequences, and editorial copywriting for an independent fragrance house.',
       meta: {
         role: 'Content direction, Reels & Story arcs',
@@ -327,20 +327,20 @@
         {
           label: 'Brief',
           body: [
-            'Fragrance cannot be smelled through a phone screen. Sable Parfums needed an organic social language moody and tactile enough to make followers picture smoked fig, cedar, and dry limestone from a single swipe.'
+            'You cannot smell a perfume through a phone screen. Sable Parfums needed social content vivid enough that followers could picture smoked fig, cedar, and dry limestone in a single swipe.'
           ]
         },
         {
           label: 'Approach',
           body: [
-            'We built a signature “Scent Note Dossier” format: slow 9:16 sensory Reels pairing raw studio sound (glass clink, dry olive branch, atomizer mist) with minimal editorial typography, followed by 5-frame Instagram Story arcs that walked followers through top, heart, and base notes.',
-            'On Facebook, long-form “Perfumer’s Notebook” posts invited fragrance enthusiasts to share memory associations — sparking organic shares across niche fragrance groups.'
+            'We created a “Scent Note Dossier” series: slow 9:16 Reels pairing real studio sound (glass clinks, dry olive branches, atomizer mist) with minimal text, followed by 5-frame Instagram Stories breaking down top, heart, and base notes.',
+            'On Facebook, longer “Perfumer’s Notebook” posts asked readers about scent memories, which people shared into niche fragrance groups.'
           ]
         },
         {
           label: 'System',
           body: [
-            'Each seasonal scent drop followed a 14-day organic Story countdown and waitlist cadence that sold through discovery sets without a single paid impression.'
+            'Each seasonal release followed a 14-day Story countdown and waitlist schedule that sold out discovery sets with zero paid spend.'
           ]
         }
       ],
@@ -352,7 +352,7 @@
         name: 'Sensory Story Copy — Sable Parfums',
         glyph: 'No. 04',
         set: 'TOP: GREEN FIG · HEART: WARM LIMESTONE · BASE: SMOKED CEDAR',
-        sample: 'Fourteen days before the bottle opens — a quiet study in smoked cedar, dry olive leaf, and late-October afternoon light.'
+        sample: 'Fourteen days before the bottle opens: smoked cedar, dry olive leaf, and late-October afternoon light.'
       },
       swatches: [
         { name: 'Smoked Glass', hex: '#282724' },
@@ -377,33 +377,33 @@
           featured: ['Sensory Macro Reels', 'Scent Note Carousels', 'Perfumer’s Notebook on FB'],
           yearLabel: '2024 Retainer',
           label: 'Atmosphere',
-          thesis: 'Making invisible fragrance notes tangible on Instagram and Facebook through paced sensory Reels, tactile lighting, and poetic Story arcs.',
+          thesis: 'Making fragrance notes feel concrete on Instagram and Facebook through slow Reels, natural lighting, and structured Story arcs.',
           cols: [
             {
               title: 'Sound & Pacing',
-              body: 'Replacing trending pop audio with crisp recorded studio textures — atomizer mist, linen rustle, glass caps — doubled Reel rewatch rates.'
+              body: 'Swapping trending pop audio for recorded studio sound (atomizer mist, linen rustle, glass caps) doubled Reel rewatch rates.'
             },
             {
               title: 'Story-Led Waitlists',
-              body: 'Interactive Story mood polls let followers vote on sample pairings, lifting Story replies 3.2× and driving 412 organic waitlist signups per scent.'
+              body: 'Story mood polls let followers vote on sample pairings, lifting Story replies 3.2× and bringing in 412 organic waitlist signups per scent.'
             }
           ]
         },
         trio: {
-          headline: 'Giving a niche fragrance house a sensory organic voice that sells discovery sets purely through storytelling',
+          headline: 'Selling niche fragrance discovery sets organically through sound, light, and storytelling',
           kicker: ['Sable Parfums', 'Beauty · Fragrance', 'Organic Retainer 2024'],
-          context: 'Online fragrance buyers hesitate without a physical blotter strip, making atmosphere and editorial credibility essential.',
-          challenge: 'Translate subtle botanical and woody accords into thumb-stopping Instagram Reels and thoughtful Facebook conversations.',
+          context: 'Online fragrance buyers hesitate when they cannot test a scent in person, so mood and honest detail matter.',
+          challenge: 'Turn subtle botanical and woody notes into Instagram Reels people finish watching and Facebook posts people actually discuss.',
           work: ['Sensory Reel Storyboarding', 'Scent Dossier Carousel System', '14-Day Organic Launch Stories', 'Facebook Perfumer Notes', 'Bio & Highlights Architecture', 'Creator Sample Seeding']
         },
         trifold: {
           title: 'Fourteen days to launch',
           body: [
-            'Every new bottle begins two weeks ahead with ingredient provenance Stories — raw cedar shavings, glass foundry clips, and scent-memory polls.',
-            'Three days before release, a 9:16 sensory Reel drops alongside a saveable Scent Note Carousel breaking down longevity and layering.',
-            'Launch day stays quiet and confident: direct Story links, pinned Facebook notes, and human DM replies helping followers choose their sample.'
+            'Every launch starts two weeks early with ingredient Stories showing raw cedar shavings, glass foundry clips, and scent-memory polls.',
+            'Three days before release, we post a 9:16 Reel alongside a Scent Note Carousel covering longevity and layering.',
+            'Launch day stays simple: direct Story links, pinned Facebook notes, and personal DM replies helping followers pick a sample.'
           ],
-          pull: 'You do not need loud promotions to sell luxury fragrance organically — you need atmosphere people want to live inside.',
+          pull: 'Luxury fragrance sells organically when the feed carries a mood people want to spend time in.',
           notes: [
             'Natural-sound sensory Reels averaged 1.4× replays per viewer.',
             'Instagram Story Highlights organized cleanly by Scent Family & Layering.',
@@ -416,7 +416,7 @@
         spread: {
           range: '14-day arc',
           title: 'Designing Scent for the Silent Scroll',
-          abstract: 'An editorial breakdown of how tactile sound design, micro-copy, and disciplined Story sequencing lifted organic discovery kit waitlists for Sable Parfums.',
+          abstract: 'How studio sound design, short copy, and a 14-day Story sequence grew discovery kit waitlists for Sable Parfums.',
           notes: [
             '1  82% of Instagram Story viewers watched all 5 frames of the Scent Dossier sequence.',
             '2  Organic waitlist conversions accounted for 61% of opening-week discovery kit orders.'
@@ -427,8 +427,8 @@
           ],
           keywords: ['Fragrance Social', 'Sensory Reels', 'Instagram Stories', 'Luxury Editorial', 'Organic Launch'],
           essay: [
-            'When everyone in beauty shouts in the first second with flashing captions, calm confidence becomes the sharpest pattern interrupt. Every Sable Reel held a single sunlit stone frame while minimal text named the three scent notes.',
-            'That restraint invited viewers to linger, replay, and share the post into group chats — driving steady organic discovery week after week.'
+            'Most beauty Reels open with loud audio and flashing captions, so a quiet frame stands out immediately. Each Sable Reel held a single sunlit stone shot while simple text named the three scent notes.',
+            'People lingered, replayed the clip, and sent it to friends in group chats, keeping organic discovery steady every week.'
           ],
           folio: 'Campaign Note 03',
           codeTitle: 'Sable Parfums, No. 04',
@@ -449,7 +449,7 @@
       motif: 'noor',
       layout: 'D',
       kpiTag: '+148% follower growth · 5.4% FB engagement',
-      lede: 'Unifying Mediterranean silk resortwear and stoneware home objects under one warm, slow-living social rhythm.',
+      lede: 'Bringing Mediterranean silk resortwear and stoneware home objects together under one cohesive social calendar.',
       summary: 'End-to-end Instagram and Facebook management, UGC creator coordination, community engagement, and seasonal launch calendars.',
       meta: {
         role: 'Full organic SMM (IG & FB)',
@@ -461,14 +461,14 @@
         {
           label: 'Brief',
           body: [
-            'Noor Living bridged two worlds — terracotta silk resortwear and handcrafted ceramic tableware — leaving their Instagram grid feeling split in half and their Facebook Page largely ignored by coastal lifestyle shoppers.'
+            'Noor Living sold two distinct lines, terracotta silk resortwear and handmade ceramic tableware. Their Instagram grid felt split in two, and their Facebook Page had gone mostly unnoticed by coastal lifestyle shoppers.'
           ]
         },
         {
           label: 'Approach',
           body: [
-            'We anchored both product lines around a shared “Sunlit Table & Wardrobe” editorial narrative: pairing draped silk looks beside ceramic tabletop rituals in 3×3 grid columns and weekend travel carousels.',
-            'On Facebook, curated photo essays and Sunday hosting checklists resonated deeply with lifestyle buyers aged 30–54, lifting Facebook Page engagement to 5.4%.'
+            'We connected both lines under a shared “Sunlit Table & Wardrobe” theme, placing draped silk looks beside ceramic table settings across 3×3 grid columns and weekend travel carousels.',
+            'On Facebook, photo essays and Sunday hosting checklists connected with lifestyle buyers aged 30–54 and lifted Page engagement to 5.4%.'
           ]
         },
         {
@@ -511,35 +511,35 @@
           featured: ['Sunlit Editorial Grid', 'Facebook Weekend Essays', 'Boutique Hotel Collabs'],
           yearLabel: '2024 Retainer',
           label: 'Lifestyle',
-          thesis: 'Bridging fashion and home objects under one cohesive coastal rhythm so Instagram attracts new eyes and Facebook converts loyal collectors.',
+          thesis: 'Connecting fashion and home objects under one coastal aesthetic so Instagram brings in new followers and Facebook keeps loyal buyers engaged.',
           cols: [
             {
               title: 'Two Platforms, Two Tempos',
-              body: 'Instagram carried visual inspiration — breezy 9:16 packing Reels and sunlit carousels — while Facebook hosted richer hosting checklists, care guides, and multi-photo stories.'
+              body: 'Instagram focused on visual ideas like 9:16 packing Reels and sunlit carousels, while Facebook carried longer hosting checklists, care guides, and multi-photo stories.'
             },
             {
               title: 'Gifted Creator Ecosystem',
-              body: 'Instead of paid ad creatives, we coordinated organic gifting with 36 boutique tastemakers and interior stylists, generating authentic collaborative posts every week.'
+              body: 'We coordinated organic gifting with 36 boutique tastemakers and interior stylists instead of paying for ad creatives, bringing in fresh collaborative posts every week.'
             }
           ]
         },
         trio: {
-          headline: 'Turning a dual-category lifestyle studio into a cohesive organic world across Instagram and Facebook',
+          headline: 'Unifying a resortwear and homeware brand across Instagram and Facebook organically',
           kicker: ['Noor Living', 'Lifestyle & Resortwear', 'Organic Retainer 2024'],
-          context: 'Multi-category lifestyle labels often confuse audiences when fashion looks and homeware posts alternate without a connecting visual thread.',
-          challenge: 'Unify colour, pacing, and voice across both platforms while revitalizing an underperforming Facebook Page purely organically.',
+          context: 'Brands that sell both clothing and homeware often look disjointed when fashion and tableware posts alternate without a shared visual thread.',
+          challenge: 'Align colour, pacing, and voice across both platforms while reviving a quiet Facebook Page organically.',
           work: ['Dual-Category Grid Blueprint', 'Instagram Reels & Packing Guides', 'Facebook Photo Essays & Albums', 'Gifted Creator Seeding Outreach', 'Daily Comment & DM Concierge', 'Monthly Cross-Platform Insights']
         },
         trifold: {
           title: 'Designing for saves & shares',
           body: [
-            'Every Sunday morning on Facebook, a curated multi-photo essay paired a seasonal table setting with one draped silk piece — becoming Noor’s most-shared recurring series.',
-            'On Instagram, collaborative posts (`Collab` feature) with partner ceramicists and boutique stays introduced Noor to warm, like-minded audiences organically.',
-            'Daily proactive engagement across niche interior and slow-fashion accounts kept profile discovery climbing steadily between launches.'
+            'Every Sunday morning on Facebook, a multi-photo post paired a seasonal table setting with one draped silk piece. It quickly became Noor’s most-shared recurring series.',
+            'On Instagram, Collab posts with partner ceramicists and boutique hotels put Noor in front of relevant new audiences organically.',
+            'Daily comments and replies across interior and slow-fashion accounts kept profile visits growing between launches.'
           ],
-          pull: 'Facebook thrives when treated as an editorial salon rather than an afterthought auto-crosspost from Instagram.',
+          pull: 'Facebook works much better when you write for it directly instead of auto-posting Instagram captions.',
           notes: [
-            'Native Facebook copywritten separately from Instagram captions — zero lazy auto-sync.',
+            'Facebook copy written natively and separately from Instagram captions, with no auto-sync.',
             'Instagram Collab posts with 36 organic creators drove 44% of new monthly followers.',
             'Three alternating colour columns (terracotta, limewash, coastal blue) unified the grid.',
             'High-touch DM concierge answered sizing, shipping, and styling notes within 2 hours.',
@@ -549,7 +549,7 @@
         },
         spread: {
           range: '01—10 mo',
-          title: 'Treating Facebook as an Editorial Salon, Not a Mirror',
+          title: 'Writing for Facebook on Its Own Terms',
           abstract: 'How writing platform-native Facebook stories alongside an Instagram visual grid unlocked 5.4% Facebook engagement and 148% organic follower growth.',
           notes: [
             '1  Native Facebook albums earned 4.3× more comments than identical auto-crossposted Instagram links.',
@@ -561,8 +561,8 @@
           ],
           keywords: ['Lifestyle Social', 'Facebook Strategy', 'Instagram Collab', 'UGC Seeding', 'Community Care'],
           essay: [
-            'Most lifestyle brands neglect Facebook by piping cropped Instagram captions straight into their Page. By giving Facebook its own Sunday hosting essay, clean multi-image layouts, and genuine comment dialogue, Noor tapped into an older, high-intent audience ready to invest in craft.',
-            'Meanwhile, Instagram stayed crisp, kinetic, and visually magnetic — creating a balanced two-platform organic flywheel.'
+            'Most lifestyle brands treat Facebook as an afterthought and pipe cropped Instagram captions straight to their Page. Giving Facebook its own Sunday hosting posts, multi-image layouts, and real comment replies reached an older audience ready to invest in craft.',
+            'At the same time, Instagram stayed clean and visual, so both platforms brought in different parts of the audience.'
           ],
           folio: 'Campaign Note 04',
           codeTitle: 'Noor Living, SS24',
@@ -584,7 +584,7 @@
       layout: 'A',
       kpiTag: '2.4M organic shade-match views · 64 gifted creators',
       lede: 'Launching a six-shade editorial lip tint collection with macro texture Reels and zero-fee creator seeding.',
-      summary: 'Short-form Reels direction, shade-comparison carousels, creator seeding outreach, and daily comment community building for a modern colour beauty brand.',
+      summary: 'Short-form Reels direction, shade-comparison carousels, creator seeding outreach, and daily comment replies for a colour beauty brand.',
       meta: {
         role: 'Reels direction, seeding & community',
         team: 'Aiman (Lead SMM)',
@@ -595,14 +595,14 @@
         {
           label: 'Brief',
           body: [
-            'Lumé needed to launch six rose-taupe and berry lip tints into a saturated beauty feed with a lean organic budget — zero paid ads and zero five-figure influencer sponsorships.'
+            'Lumé needed to launch six rose-taupe and berry lip tints into a crowded beauty market with a lean organic budget, no paid ads, and no five-figure influencer deals.'
           ]
         },
         {
           label: 'Approach',
           body: [
-            'We engineered ultra-crisp 6-to-12 second macro swatch Reels filmed in natural daylight on brushed studio aluminum and real skin tones, designed specifically for looping replays and "send to a friend" shade votes.',
-            'Alongside studio Reels, we hand-picked 64 micro beauty creators (3k–25k followers) for thoughtful seeded mailers, turning every unboxing tag into reshared Stories and collaborative Reels.'
+            'We filmed 6-to-12 second close-up swatch Reels in natural daylight on brushed studio aluminum and real skin tones, cut to loop cleanly and prompt friends to vote on shades.',
+            'Alongside studio Reels, we hand-picked 64 micro beauty creators (3k–25k followers) for seeded mailers and turned their unboxing tags into reshared Stories and Collab Reels.'
           ]
         },
         {
@@ -620,7 +620,7 @@
         name: 'Shade-Match Hook — Lumé Cosmetics',
         glyph: '02 vs 05',
         set: 'MACRO SWATCH REEL · COMMENT SHADE MATCH · CREATOR COLLAB',
-        sample: 'Rose-Taupe 02 vs Crushed Berry 05 in direct daylight — comment your everyday undertone and we will match your shade below.'
+        sample: 'Rose-Taupe 02 vs Crushed Berry 05 in direct daylight. Comment your everyday undertone and we will match your shade below.'
       },
       swatches: [
         { name: 'Crushed Berry', hex: '#882447' },
@@ -645,36 +645,36 @@
           featured: ['Looping Swatch Reels', '64 Gifted Creator Features', 'Undertone Carousel Guides'],
           yearLabel: '2025 Launch',
           label: 'Discovery',
-          thesis: 'Replacing costly beauty ad spend with hyper-tactile macro swatch Reels and genuine one-to-one undertone recommendations in the comments.',
+          thesis: 'Replacing heavy beauty ad spend with close-up daylight swatch Reels and one-to-one undertone advice in the comments.',
           cols: [
             {
               title: 'The 9-Second Loop',
-              body: 'Short, satisfying pigment swipes without cluttering overlays achieved 118% average watch time, signalling Instagram and Facebook algorithms to push Reels organically.'
+              body: 'Clean pigment swipes without cluttered text overlays hit 118% average watch time, which helped Instagram and Facebook push the Reels further organically.'
             },
             {
               title: 'Comments as Consultation',
-              body: 'Every undertone question received a tailored shade pairing in minutes, turning the comment section into living social proof for new viewers.'
+              body: 'Every undertone question got a personal shade match within minutes, so new viewers immediately saw real answers in the comments.'
             }
           ]
         },
         trio: {
-          headline: 'Selling out a debut beauty drop twice using looping macro Reels and thoughtful micro-creator seeding',
+          headline: 'Selling out a debut beauty drop twice with looping swatch Reels and micro-creator seeding',
           kicker: ['Lumé Cosmetics', 'Beauty · Colour', 'Organic Launch 2025'],
           context: 'New beauty brands often burn seed capital on expensive ads before testing which shades and visual hooks resonate organically.',
-          challenge: 'Demonstrate true-to-life pigment across skin tones, spark comment conversations, and earn organic creator love with zero paid fees.',
+          challenge: 'Show true-to-life pigment across skin tones, get buyers talking in the comments, and earn organic creator posts with zero paid fees.',
           work: ['9-Second Swatch Reel Framework', 'Real-Daylight Shade Carousels', '64-Creator Organic Seeding List', 'Live Comment Shade-Matching', 'Facebook Reels Cross-Distribution', 'Launch-Week Story Q&A']
         },
         trifold: {
           title: 'Texture first, talk second',
           body: [
-            'We cut every beauty Reel right at the point of motion — the exact moment gloss hits brushed metal or pigment glides onto skin.',
-            'Facebook Reels extended every winning Instagram swatch clip to a second discovery audience, adding 680k incremental organic views at zero extra production cost.',
+            'We started every beauty Reel right on the movement, the exact moment gloss hit brushed metal or pigment went onto skin.',
+            'Cross-posting winning Instagram swatch clips to Facebook Reels reached a second audience and added 680k organic views with no extra filming.',
             'Weekly creator roundups credited every micro-creator in captions and Story highlights, encouraging repeat organic mentions.'
           ],
           pull: 'When a 9-second swatch Reel answers the buyer’s exact question in daylight, viewers share it before the loop even finishes.',
           notes: [
-            '64 hand-selected micro creators gifted — 81% posted organically without fees.',
-            'Average Reel watch time hit 118% thanks to seamless loop editing.',
+            '64 hand-selected micro creators gifted, and 81% posted organically without fees.',
+            'Average Reel watch time hit 118% from clean loop editing.',
             '1,900+ comment replies handled personally with real undertone guidance.',
             'Facebook Reels contributed 28% of total organic launch discovery.',
             'Saveable 6-shade comparison carousel pinned to the top of Instagram profile.',
@@ -684,7 +684,7 @@
         spread: {
           range: '2.4M views',
           title: 'Zero-Fee Creator Seeding & High-Retention Macro Reels',
-          abstract: 'Launch notes from Lumé Cosmetics demonstrating how clean studio swatch loops and attentive comment management outperformed paid beauty benchmarks.',
+          abstract: 'Launch notes from Lumé Cosmetics on how studio swatch loops and active comment replies beat paid beauty benchmarks.',
           notes: [
             '1  Posts prompting undertone questions generated 5.2× more comments than standard product captions.',
             '2  Gifted micro-creator Collab Reels drove 39% of new profile follows during launch month.'
@@ -696,7 +696,7 @@
           keywords: ['Beauty Reels', 'Creator Seeding', 'Instagram & FB Reels', 'Comment Community', 'Organic Launch'],
           essay: [
             'Beauty shoppers are tired of heavy filters and rehearsed ad scripts. Showing two shades side by side on a brushed studio tray and answering real undertone questions in the comments built instant credibility.',
-            'By pairing crisp visual taste with tireless daily community care, Lumé built a vocal organic fan base from day one.'
+            'Consistent daily replies paired with honest studio visuals helped Lumé build an active organic following from launch week.'
           ],
           folio: 'Campaign Note 05',
           codeTitle: 'Lumé Cosmetics',
@@ -717,7 +717,7 @@
       motif: 'kora',
       layout: 'B',
       kpiTag: '+165% saves · 4.6% FB community rate',
-      lede: 'An editorial capsule-wardrobe playbook built on 4:5 Instagram carousels and a loyal Facebook Care & Styling Circle.',
+      lede: 'A capsule-wardrobe content plan built on 4:5 Instagram carousels and a Facebook Care & Styling Circle.',
       summary: 'Organic strategy, monthly content calendars, knitwear care carousels, and Facebook community stewardship for a slow-fashion knitwear label.',
       meta: {
         role: 'Strategy, carousels & FB community',
@@ -741,7 +741,7 @@
         {
           label: 'System',
           body: [
-            'A four-pillar weekly cadence (Craft, Styling, Care, Community) kept both platforms warm, structured, and effortlessly repeatable.'
+            'A four-pillar weekly schedule (Craft, Styling, Care, Community) kept both platforms organized and easy for the team to maintain.'
           ]
         }
       ],
@@ -753,7 +753,7 @@
         name: 'Longevity Carousel — Kora Knitwear',
         glyph: '10 Yrs',
         set: 'SLIDE 01: HOOK · SLIDES 02–06: CARE GUIDE · SLIDE 07: SAVE PROMPT',
-        sample: 'Five habits that keep fine merino knitwear pill-free for ten winters — without ever visiting a dry cleaner.'
+        sample: 'Five habits that keep fine merino knitwear pill-free for ten winters without a single trip to the dry cleaner.'
       },
       swatches: [
         { name: 'Oat Merino', hex: '#E4DDD1' },
@@ -778,15 +778,15 @@
           featured: ['Merino Care Carousels', 'Facebook Styling Circle', 'Autumn/Winter Content Calendar'],
           yearLabel: '2024 Season',
           label: 'Longevity',
-          thesis: 'Proving that slow-fashion brands grow faster organically when they teach customers how to love what they already own.',
+          thesis: 'Slow-fashion brands grow steadily online when they teach customers how to care for what they already own.',
           cols: [
             {
               title: 'Utility Beats Hype',
-              body: 'Practical knitwear care guides — folding vs hanging, cedar storage, steaming — became Kora’s highest-saved posts of the year.'
+              body: 'Practical knitwear care guides (folding vs hanging, cedar storage, steaming) became Kora’s most-saved posts of the year.'
             },
             {
               title: 'Owner Stories on Facebook',
-              body: 'Inviting long-time buyers to post worn-in knit photos inside the Facebook circle gave prospective buyers authentic proof of quality.'
+              body: 'Inviting long-time buyers to post photos of worn-in sweaters inside the Facebook circle gave new shoppers real proof of how the wool held up.'
             }
           ]
         },
@@ -794,17 +794,17 @@
           headline: 'Keeping a slow-fashion wardrobe brand memorable every week without chasing fast-fashion drop cycles',
           kicker: ['Kora Knitwear', 'Fashion · Slow Knitwear', 'Organic Retainer 2024'],
           context: 'Slow-fashion brands release fewer collections per year, making traditional product-launch social calendars feel repetitive.',
-          challenge: 'Maintain steady organic reach, high saves, and warm buyer community across a seven-month autumn/winter season.',
+          challenge: 'Keep organic reach, saves, and community engagement steady across a seven-month autumn/winter season.',
           work: ['4-Pillar Content Architecture', 'Save-Driven 4:5 Carousels', 'Facebook Care Circle Moderation', 'UGC Owner Spotlight Series', 'Story Styling Polls & Links', 'Monthly Performance Audits']
         },
         trifold: {
           title: 'Four pillars, zero fatigue',
           body: [
-            'Each week rotated predictably across Craft (yarn origin), Styling (three ways to layer), Care (garment longevity), and Community (real owners).',
-            'This clarity cut content planning time in half while giving followers a dependable editorial rhythm they looked forward to saving.',
+            'Each week rotated across Craft (yarn origin), Styling (three ways to layer), Care (garment longevity), and Community (real owners).',
+            'That structure cut content planning time in half and gave followers a reliable weekly series to save.',
             'Facebook engagement climbed to 4.6% as members traded winter layering tips directly under weekly posts.'
           ],
-          pull: 'Teach your audience how to care for what they buy, and they will proudly carry your brand into every conversation.',
+          pull: 'Teach buyers how to care for what they own, and they will talk about your brand for years.',
           notes: [
             'Carousel saves rose 165% year-over-year across autumn/winter.',
             'Facebook Care Circle sparked 280+ owner-submitted knitwear photos.',
@@ -819,7 +819,7 @@
           title: 'Slow-Fashion Retention on Instagram & Facebook',
           abstract: 'How educational care carousels and owner-led Facebook threads drove +165% saves and 34% organic UGC participation for Kora Knitwear.',
           notes: [
-            '1  Garment-care carousels averaged 6.1% save rate — 3× higher than studio lookbook singles.',
+            '1  Garment-care carousels averaged a 6.1% save rate, 3× higher than single studio lookbook photos.',
             '2  Facebook owner-spotlight posts generated the longest organic comment threads of the season.'
           ],
           epigraph: [
@@ -828,8 +828,8 @@
           ],
           keywords: ['Slow Fashion', 'Instagram Carousels', 'Facebook Community', 'Content Calendar', 'Organic Growth'],
           essay: [
-            'When a brand refuses fast-fashion urgency, its social media should reflect that same patience. Every Kora carousel read like a clean wardrobe manual — generous margins, clear numbered tips, and warm knit textures.',
-            'That restraint attracted mindful shoppers who stayed subscribed, saved every guide, and returned organically each autumn.'
+            'When a brand avoids fast-fashion urgency, its social media should match that pace. Every Kora carousel read like a simple wardrobe manual with wide margins, numbered tips, and close-up knit textures.',
+            'That approach brought in repeat shoppers who saved the guides and came back each autumn.'
           ],
           folio: 'Campaign Note 06',
           codeTitle: 'Kora Knitwear, AW24',
@@ -863,10 +863,10 @@
       duration: '8–18 seconds',
       plate: 'fmt-reel-hook',
       caseSlug: 'atelier-sora',
-      summary: 'Calm, high-fashion 9:16 Reels that open immediately on garment drape, natural light, or tactile motion paired with one crisp editorial headline.',
-      detail: 'Designed specifically for fashion and lifestyle discovery without frantic trend audio. By opening directly on physical movement and holding a clean Swiss safe-zone caption layout, viewers stay past the critical 3-second mark and tap through to the profile.',
+      summary: 'Calm 9:16 Reels that open right on garment drape, natural light, or hand movement with one clean headline.',
+      detail: 'Built for fashion and lifestyle discovery without loud trend audio. Opening directly on physical movement with a clean caption layout keeps viewers past the 3-second mark and encourages profile visits.',
       beats: [
-        '00–02s: Motion hook — linen drape, light shift, or hand styling detail in frame one.',
+        '00–02s: Motion hook with linen drape, light shift, or a hand styling detail in frame one.',
         '02–08s: Three calm detail cuts (silhouette, weave texture, full look) paced to ambient sound.',
         '08–14s: Editorial takeaway line + soft CTA pointing to caption garment notes or Stories.'
       ]
@@ -884,8 +884,8 @@
       duration: '5–8 slides',
       plate: 'fmt-carousel-lookbook',
       caseSlug: 'kora-knitwear',
-      summary: 'Magazine-structured 4:5 multi-slide spreads built for wardrobe pairings, skincare layering guides, and brand storytelling people actually bookmark.',
-      detail: 'Carousels are Instagram’s strongest organic retention tool because Instagram re-serves Slide 02 to users who scrolled past Slide 01. Each deck follows a disciplined visual hierarchy: clean cover promise, spacious proof frames, and a clear saveable summary slide.',
+      summary: 'Structured 4:5 multi-slide carousels for wardrobe pairings, skincare layering guides, and brand stories people bookmark.',
+      detail: 'Carousels work well for organic retention because Instagram often shows Slide 02 to people who scrolled past Slide 01. Each set follows a clear structure: a specific cover promise, uncluttered proof slides, and a summary slide worth saving.',
       beats: [
         'Slide 01: Editorial cover photograph + crisp promise headline (e.g. “3 Ways to Style 240gsm Linen”).',
         'Slides 02–05: Step-by-step look breakdowns, ingredient pairings, or care instructions.',
@@ -905,10 +905,10 @@
       duration: '7–14 seconds',
       plate: 'fmt-reel-beauty',
       caseSlug: 'lume-beauty',
-      summary: 'Hyper-tactile skincare dropper, serum glow, and lip-tint swatch loops filmed in honest daylight and cross-optimized for both Instagram and Facebook Reels.',
-      detail: 'Built to earn instant replays and direct shares into friend chats. Natural daylight swatches answer buyer hesitation immediately while clean caption prompts trigger high-intent undertone and routine questions in the comments.',
+      summary: 'Close-up skincare dropper, serum, and lip-tint swatch loops filmed in natural daylight for both Instagram and Facebook Reels.',
+      detail: 'Made for replays and shares into friend chats. Daylight swatches answer shade questions right away, and simple caption prompts bring undertone and routine questions into the comments.',
       beats: [
-        '00–02s: Immediate sensory action — serum drop on stone or twin shade swipe on brushed tray.',
+        '00–02s: Immediate close-up action, such as a serum drop on stone or a two-shade swipe on a brushed tray.',
         '02–09s: Side-by-side daylight comparison with clean shade/ingredient labels.',
         'Loop Seam: Cut back cleanly to frame one while caption invites comment shade-matching.'
       ]
@@ -926,10 +926,10 @@
       duration: '4–6 frames',
       plate: 'fmt-story-arc',
       caseSlug: 'sable-parfums',
-      summary: 'Intimate, unhurried Story sequences mixing behind-the-scenes atmosphere, two-tap mood polls, and warm DM conversation starters.',
-      detail: 'Stories are where warm followers become loyal customers. Instead of dumping ten link stickers in a row, each 24-hour arc opens with studio atmosphere, invites a low-friction poll tap, answers a real customer question, and closes with a calm link or DM invite.',
+      summary: 'Calm Story sequences mixing studio behind-the-scenes clips, quick mood polls, and simple DM prompts.',
+      detail: 'Stories are where regulars decide to buy. Rather than posting ten link stickers in a row, each 24-hour sequence opens with studio context, adds an easy poll, answers a real customer question, and finishes with one clear link or DM invite.',
       beats: [
-        'Frame 01–02: Behind-the-scenes studio texture + effortless poll sticker to warm engagement.',
+        'Frame 01–02: Behind-the-scenes studio clip and a quick poll sticker to open engagement.',
         'Frame 03–04: Product-in-use proof, founder note, or real customer review screenshot.',
         'Frame 05: Direct link sticker or “Reply with your shade/size” human DM prompt.'
       ]
@@ -947,8 +947,8 @@
       duration: 'Long-form + multi-photo',
       plate: 'fmt-fb-community',
       caseSlug: 'verve-botanical',
-      summary: 'Platform-native Facebook editorial essays, multi-photo lookbooks, and Group ritual check-ins written specifically for Facebook’s high-intent lifestyle audience.',
-      detail: 'Never an automated Instagram mirror. Facebook rewards thoughtful multi-photo storytelling, warm comment-section dialogue, and structured Group check-ins — turning casual Page followers into repeat seasonal buyers and community advocates.',
+      summary: 'Native Facebook posts, multi-photo lookbooks, and Group check-ins written specifically for Facebook’s lifestyle audience.',
+      detail: 'Facebook works differently from Instagram. Longer multi-photo stories, real back-and-forth in the comments, and regular Group check-ins turn casual Page followers into repeat seasonal buyers.',
       beats: [
         'Opening Hook: Conversational, editorial first two lines visible before “See more”.',
         'Visual Grid: 3–4 cohesive horizontal & vertical photographs arranged cleanly for Facebook’s album view.',
@@ -968,21 +968,21 @@
       duration: '9-tile harmony',
       plate: 'fmt-grid-cadence',
       caseSlug: 'noor-atelier',
-      summary: 'Intentional nine-tile profile planning balancing wide editorial space, macro product craft, and clean Reel covers so first-time visitors follow immediately.',
-      detail: 'When a Reel brings a fashion or beauty buyer to your profile, you have three seconds to prove brand taste. Every 9-tile block is sequenced for colour balance, breathing room, and clear pinned highlights — with zero messy clickbait thumbnails.',
+      summary: 'Nine-tile profile planning that balances wide shots, product close-ups, and clean Reel covers so first-time visitors understand the brand at a glance.',
+      detail: 'When a Reel brings a new visitor to your profile, you have a few seconds to make a clear impression. Each 9-tile block is planned for colour balance, visual breathing room, and clean pinned highlights without cluttered thumbnails.',
       beats: [
         'Column Balance: Alternate airy wide shots, close-up product textures, and typographic/editorial anchors.',
-        'Reel Covers: Custom clean 4:5 safe-crop cover frames so Reels blend seamlessly into the main grid.',
+        'Reel Covers: Custom 4:5 cover frames so Reels fit cleanly into the main grid.',
         'Pinned Trio: Top 3 pinned posts lock in Brand Story, Hero Collection/Routine, and Social Proof.'
       ]
     }
   ];
 
   D.pillars = [
-    { n: '01', title: '100% organic, zero paid ads', body: 'Every strategy is built to earn attention through taste, clarity, and consistency — never rented via boosted posts or ad budgets.' },
-    { n: '02', title: 'Editorial taste meets retention', body: 'Fashion, beauty, and lifestyle buyers judge your brand in two seconds. Every Reel, carousel, and cover is art-directed to feel unmistakable.' },
-    { n: '03', title: 'Native to IG & Facebook', body: 'Instagram and Facebook have different rhythms. I write, crop, and sequence natively for both — never lazy auto-crossposts.' },
-    { n: '04', title: 'Human community care', body: 'Real conversations in comments, Stories, and DMs build the kind of brand loyalty and word-of-mouth that algorithms reward.' }
+    { n: '01', title: '100% organic, zero paid ads', body: 'Every plan earns attention through strong visuals, clear copy, and a steady schedule, with no boosted posts or ad budgets.' },
+    { n: '02', title: 'Editorial taste meets retention', body: 'Fashion, beauty, and lifestyle buyers size up a brand in two seconds. Every Reel, carousel, and cover is art-directed so your feed looks distinct and cohesive.' },
+    { n: '03', title: 'Native to IG & Facebook', body: 'Instagram and Facebook have different audiences and pacing. I write, crop, and schedule natively for each instead of auto-crossposting.' },
+    { n: '04', title: 'Human community care', body: 'Personal replies in comments, Stories, and DMs build buyer trust and word of mouth, and both platforms reward active threads.' }
   ];
 
   D.ledger = [
@@ -1033,19 +1033,19 @@
   D.faq = [
     {
       q: 'Do you run paid Facebook or Instagram ads?',
-      a: 'No — I focus 100% on organic social media management across Instagram and Facebook. That covers strategy, content calendars, Reels direction, editorial carousels, copywriting, Stories, creator gifting coordination, daily community/DM care, and organic analytics. If you also run ads, I happily coordinate with your media buyer so our organic voice stays aligned.'
+      a: 'No. I focus 100% on organic social media management across Instagram and Facebook: strategy, content calendars, Reels direction, carousels, copywriting, Stories, creator gifting, daily comment and DM replies, and monthly reporting. If you already run ads, I can coordinate with your media buyer so the organic feed stays aligned.'
     },
     {
       q: 'What does a monthly organic retainer include?',
-      a: 'A full monthly retainer covers your strategy, 30-day content calendar, Reels scripting & editing direction, 4:5 carousel design, platform-native Instagram and Facebook copywriting, Story sequences, scheduling, daily comment & DM engagement, and a clear end-of-month organic report.'
+      a: 'A full monthly retainer covers strategy, a 30-day content calendar, Reels scripting and editing direction, 4:5 carousel design, separate Instagram and Facebook copywriting, Story sequences, scheduling, daily comment and DM replies, and an end-of-month report.'
     },
     {
       q: 'Do I need to send you products or film everything myself?',
-      a: 'Either works smoothly. Many fashion, beauty, and lifestyle clients ship seasonal pieces for remote still-life & texture capture, or I deliver simple, foolproof 15-minute weekly shot lists your founder or studio team can film on a phone in natural light.'
+      a: 'Either works. Many clients ship seasonal pieces for remote still-life and texture shoots, or I send simple 15-minute weekly shot lists that you or your studio team can film on a phone in natural light.'
     },
     {
       q: 'How soon do we see organic results?',
-      a: 'Visual clarity, grid cohesion, and community warmth shift in the very first month. Meaningful compounding discovery — higher non-follower Reel reach, consistent carousel saves, and active Facebook threads — typically builds across months two and three, which is why retainers start with a 3-month rhythm.'
+      a: 'Your grid, visual consistency, and reply speed improve in the first month. Stronger organic discovery (higher non-follower Reel reach, steady carousel saves, and active Facebook threads) usually builds across months two and three, which is why retainers start on a 3-month schedule.'
     }
   ];
 
