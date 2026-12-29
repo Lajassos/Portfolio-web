@@ -26,6 +26,8 @@
     setTimeout(function () {
       var sec = document.getElementById('letter');
       if (!sec || !sec.classList.contains('is-filed')) return;
+      var hpEl = form.elements.namedItem('website');
+      if (hpEl && hpEl.value && hpEl.value.trim()) return;
 
       var nameEl = form.elements.namedItem('name');
       var orgEl = form.elements.namedItem('org');
