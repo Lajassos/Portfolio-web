@@ -605,7 +605,7 @@
         }).join('') +
       '</section>' +
       '<section class="fmt-ledger" id="fmtLedger">' +
-        '<div class="grid12 fmt-ledger__head"><div class="sec__lbl">Format Blueprints</div><p class="muted" style="grid-column:4/12">Click any format below to inspect the exact hook timing, posting cadence, and organic KPI focus.</p></div>' +
+        '<div class="grid12 fmt-ledger__head"><div class="sec__lbl">Format Blueprints</div><p class="muted fmt-ledger__sub">Click any format below to inspect the exact hook timing, posting cadence, and organic KPI focus.</p></div>' +
         list.map(function (f, i) {
           return '<article class="fmt-item rv' + (i === 0 ? ' is-open' : '') + '" data-cat="' + esc(f.category) + '">' +
             '<button type="button" class="fmt-row grid12" aria-expanded="' + (i === 0 ? 'true' : 'false') + '">' +
