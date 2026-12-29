@@ -5,8 +5,8 @@
   D.studio = {
     name: 'Aiman',
     short: 'Aiman',
-    handle: '@aiman.social',
-    email: 'hello@aiman-social.example',
+    handle: '@aimansocial',
+    email: 'aimansmmanager@gmail.com',
     line: 'Organic Instagram & Facebook management, Reels direction, and community building for fashion, beauty, and lifestyle brands.',
     platforms: 'Instagram & Facebook · 100% Organic (No Paid Ads)',
     approachStatement: 'Organic social should feel like a magazine people actually want to open in their feed. I manage Instagram and Facebook end to end for fashion, beauty, and lifestyle brands, combining planned visual grids, strong opening Reels, and daily human replies.',
