@@ -25,7 +25,7 @@
     { n: '14M+', k: 'Organic Instagram & Facebook views' },
     { n: '100%', k: 'Organic growth, zero paid ad spend' },
     { n: '4.8%', k: 'Average carousel save & share rate' },
-    { n: '18', k: 'Fashion, beauty & lifestyle brands' }
+    { n: '18+', k: 'Fashion, beauty & lifestyle brands' }
   ];
 
   D.disciplines = [
@@ -1037,7 +1037,7 @@
     },
     {
       q: 'What does a monthly organic retainer include?',
-      a: 'A full monthly retainer covers strategy, a 30 day content calendar, Reels scripting and editing direction, 4:5 carousel design, separate Instagram and Facebook copywriting, Story sequences, scheduling, daily comment and DM replies, and an monthly report.'
+      a: 'A full monthly retainer covers strategy, a 30 day content calendar, Reels scripting and editing direction, 4:5 carousel design, separate Instagram and Facebook copywriting, Story sequences, scheduling, daily comment and DM replies, and a monthly report.'
     },
     {
       q: 'Do I need to send you products or film everything myself?',
