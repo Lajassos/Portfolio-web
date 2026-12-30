@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lajassos.github.io/portfolio/sitemap.xml
+Sitemap: https://aimansocial.github.io/portfolio/sitemap.xml
