@@ -1,9 +1,14 @@
-/* AIMAN — Portfolio interactive renderer & lightbox */
+/* AIMAN — Restored Swiss editorial interactions, pixel loader, kinetic field & custom cursor */
 (function () {
   'use strict';
   var D = window.PORTFOLIO_DATA;
   if (!D) return;
 
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -11,268 +16,439 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
-
   function workById(id) {
     return D.work.find(function (w) { return w.id === id; });
   }
 
-  /* 1. Hero 4-design collage */
-  function renderHeroCollage() {
-    var root = document.getElementById('heroCollage');
-    if (!root) return;
-    var items = D.work.filter(function (w) { return w.hero; }).slice(0, 4);
-    root.innerHTML = items.map(function (w) {
-      return (
-        '<button type="button" class="collage__card" data-open-work="' + esc(w.id) + '" aria-label="Enlarge ' + esc(w.title) + '">' +
-          '<div class="collage__img-wrap">' +
-            '<img src="' + esc(w.file) + '" alt="' + esc(w.alt) + '" width="' + w.width + '" height="' + w.height + '" decoding="async" fetchpriority="high">' +
-          '</div>' +
-          '<div class="collage__cap"><span>' + esc(w.title) + '</span><span>↗</span></div>' +
-        '</button>'
-      );
-    }).join('');
+  /* =========================================================
+     1. INTRO PIXEL LOADER (exact original feel)
+     ========================================================= */
+  function runLoader(onDone) {
+    var el = $('#loader');
+    if (!el) { document.body.classList.remove('is-loading'); onDone(); return; }
+    var track = $('#loaderTrack'), pctEl = $('#loaderPct'), msgEl = $('#loaderMsg'), sprEl = $('#loaderSprite');
+    var COLS = 20, cells = [];
+    for (var i = 0; i < COLS; i++) {
+      var px = document.createElement('span');
+      px.className = 'loader__px';
+      track.appendChild(px);
+      cells.push(px);
+    }
+    var sprDots = [];
+    for (var s = 0; s < 25; s++) {
+      var dot = document.createElement('i');
+      sprEl.appendChild(dot);
+      sprDots.push(dot);
+    }
+    var FRAMES = [
+      [1,0,1,0,1, 0,0,0,0,0, 1,0,1,0,1, 0,0,0,0,0, 1,0,1,0,1],
+      [0,1,1,1,0, 0,1,0,1,0, 0,1,1,1,0, 0,1,0,1,0, 0,1,1,1,0],
+      [0,1,1,1,0, 1,0,0,0,1, 1,1,1,1,1, 1,0,0,0,1, 1,0,0,0,1],
+      [0,0,1,0,0, 0,1,1,1,0, 1,1,1,1,1, 0,1,1,1,0, 0,0,1,0,0],
+      [0,0,0,0,0, 0,0,0,0,1, 0,0,0,1,0, 1,0,1,0,0, 0,1,0,0,0]
+    ];
+    var MSGS = [
+      'Sequencing the grid...',
+      'Loading selected designs...',
+      'Aligning typography...',
+      'Preparing editorial view...',
+      'Ready.'
+    ];
+    function drawSprite(idx) {
+      var f = FRAMES[idx % FRAMES.length];
+      for (var k = 0; k < 25; k++) sprDots[k].classList.toggle('is-on', !!f[k]);
+    }
+    var lastMsg = -1;
+    function setMsg(idx) {
+      if (idx === lastMsg || !msgEl) return;
+      lastMsg = idx;
+      msgEl.classList.add('is-swap');
+      setTimeout(function () {
+        msgEl.textContent = MSGS[idx] || MSGS[MSGS.length - 1];
+        msgEl.classList.remove('is-swap');
+      }, 110);
+    }
+
+    var finished = false, timer = null;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearInterval(timer);
+      for (var c = 0; c < COLS; c++) { cells[c].classList.add('is-on'); cells[c].classList.remove('is-tip'); }
+      if (pctEl) pctEl.textContent = '100%';
+      drawSprite(4);
+      setMsg(4);
+      setTimeout(function () {
+        el.classList.add('is-done');
+        document.body.classList.remove('is-loading');
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 560);
+        onDone();
+      }, RM ? 50 : 220);
+    }
+
+    el.addEventListener('click', finish);
+    window.addEventListener('keydown', function onKey(e) {
+      if (finished) { window.removeEventListener('keydown', onKey); return; }
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        window.removeEventListener('keydown', onKey);
+        finish();
+      }
+    });
+
+    if (RM) { finish(); return; }
+    drawSprite(0);
+    var step = 0;
+    timer = setInterval(function () {
+      step++;
+      var pct = Math.min(100, Math.round((step / COLS) * 100));
+      if (pctEl) pctEl.textContent = (pct < 10 ? '0' : '') + pct + '%';
+      for (var c = 0; c < COLS; c++) {
+        cells[c].classList.toggle('is-on', c < step);
+        cells[c].classList.toggle('is-tip', c === step - 1 && step < COLS);
+      }
+      var phase = Math.min(3, Math.floor((step / COLS) * 4));
+      drawSprite(phase);
+      setMsg(phase);
+      if (step >= COLS) finish();
+    }, 52);
   }
 
-  /* 2. Selected Designs filterable gallery (auto-hides empty categories) */
+  /* =========================================================
+     2. MOSAIC STAGGER POSITIONS (exact original Swiss rhythm)
+     ========================================================= */
+  var HERO_SLOTS = [
+    { gc: '1 / 4', mt: '0px', gcm: '1 / 3', mtm: '0px' },
+    { gc: '4 / 7', mt: '36px', gcm: '3 / 5', mtm: '22px' },
+    { gc: '7 / 10', mt: '12px', gcm: '1 / 3', mtm: '0px' },
+    { gc: '10 / 13', mt: '48px', gcm: '3 / 5', mtm: '22px' }
+  ];
+
+  var GALLERY_SLOTS = [
+    { gc: '1 / 5', mt: '0px', gcm: '1 / 5', mtm: '0px' },
+    { gc: '6 / 9', mt: '56px', gcm: '1 / 3', mtm: '0px' },
+    { gc: '10 / 13', mt: '14px', gcm: '3 / 5', mtm: '24px' },
+    { gc: '2 / 6', mt: '20px', gcm: '1 / 5', mtm: '0px' },
+    { gc: '7 / 11', mt: '72px', gcm: '1 / 3', mtm: '0px' },
+    { gc: '1 / 4', mt: '10px', gcm: '3 / 5', mtm: '20px' },
+    { gc: '5 / 9', mt: '48px', gcm: '1 / 5', mtm: '0px' },
+    { gc: '10 / 13', mt: '0px', gcm: '1 / 3', mtm: '0px' },
+    { gc: '2 / 6', mt: '32px', gcm: '3 / 5', mtm: '20px' },
+    { gc: '7 / 11', mt: '0px', gcm: '1 / 5', mtm: '0px' }
+  ];
+
+  function tileHTML(w, slot, isEager) {
+    var ratio = (w.width / w.height).toFixed(4);
+    var style = '--r:' + ratio + ';';
+    if (slot) {
+      style += '--gc:' + slot.gc + ';--mt:' + slot.mt + ';--gcm:' + slot.gcm + ';--mtm:' + slot.mtm + ';';
+    }
+    var aiTag = w.aiGenerated ? '<span class="tile__ai">AI-generated image</span>' : '';
+    var imgAttrs = isEager ? 'decoding="async" fetchpriority="high"' : 'loading="lazy" decoding="async"';
+    return (
+      '<button type="button" class="tile" style="' + style + '" data-open-work="' + esc(w.id) + '" data-cursor="View ↗" aria-label="Enlarge ' + esc(w.title) + '">' +
+        '<div class="tile__media">' +
+          '<img src="' + esc(w.file) + '" alt="' + esc(w.alt) + '" width="' + w.width + '" height="' + w.height + '" ' + imgAttrs + '>' +
+        '</div>' +
+        '<div class="tile__cap">' +
+          '<span class="tile__t">' + esc(w.title) + '</span>' +
+          '<span class="tile__y">' + esc(w.formatLabel) + '</span>' +
+          aiTag +
+          '<span class="tile__d">' + esc(w.note) + '</span>' +
+        '</div>' +
+      '</button>'
+    );
+  }
+
+  /* Render 1: Hero Collage */
+  function renderHeroCollage() {
+    var root = $('#heroCollage');
+    if (!root) return;
+    var items = D.work.filter(function (w) { return w.hero; }).slice(0, 4);
+    root.innerHTML = items.map(function (w, i) { return tileHTML(w, HERO_SLOTS[i], true); }).join('');
+    bindFieldHover(root);
+  }
+
+  /* Render 2: Selected Designs + Filters + View Switcher */
   var activeFilter = 'all';
+  var activeView = 'mosaic';
 
   function renderFilters() {
-    var root = document.getElementById('galleryFilters');
+    var root = $('#galleryFilters');
     if (!root) return;
     var visible = D.filters.filter(function (f) {
       if (f.id === 'all') return D.work.length > 0;
       return D.work.some(function (w) { return w.category === f.id; });
     });
-
     root.innerHTML = visible.map(function (f) {
-      var count = f.id === 'all'
-        ? D.work.length
-        : D.work.filter(function (w) { return w.category === f.id; }).length;
+      var count = f.id === 'all' ? D.work.length : D.work.filter(function (w) { return w.category === f.id; }).length;
       return (
-        '<button type="button" class="filter-btn' + (activeFilter === f.id ? ' is-on' : '') + '" data-filter="' + esc(f.id) + '" aria-pressed="' + (activeFilter === f.id ? 'true' : 'false') + '">' +
-          esc(f.label) + '<span class="filter-btn__count">(' + count + ')</span>' +
+        '<button type="button" class="' + (activeFilter === f.id ? 'is-on' : '') + '" data-filter="' + esc(f.id) + '" aria-pressed="' + (activeFilter === f.id ? 'true' : 'false') + '">' +
+          esc(f.label) + ' <sup class="tnum">' + count + '</sup>' +
         '</button>'
       );
     }).join('');
   }
 
   function renderGallery() {
-    var root = document.getElementById('galleryGrid');
+    var root = $('#galleryGrid');
+    var stripNav = $('#stripNav');
     if (!root) return;
+    root.setAttribute('data-view', activeView);
+    if (stripNav) stripNav.classList.toggle('is-on', activeView === 'strip');
+
     var items = activeFilter === 'all'
       ? D.work
       : D.work.filter(function (w) { return w.category === activeFilter; });
 
-    root.innerHTML = items.map(function (w) {
-      var aiTag = w.aiGenerated ? '<span class="pill pill--ai">AI-generated image</span>' : '';
-      return (
-        '<article class="work-card">' +
-          '<button type="button" class="work-card__trigger" data-open-work="' + esc(w.id) + '" aria-label="Enlarge ' + esc(w.title) + '">' +
-            '<img src="' + esc(w.file) + '" alt="' + esc(w.alt) + '" width="' + w.width + '" height="' + w.height + '" loading="lazy" decoding="async">' +
-          '</button>' +
-          '<div class="work-card__body">' +
-            '<div class="work-card__top">' +
-              '<span class="work-card__fmt">' + esc(w.formatLabel) + '</span>' +
-              aiTag +
-            '</div>' +
-            '<h3 class="work-card__title">' + esc(w.title) + '</h3>' +
-            '<p class="work-card__note">' + esc(w.note) + '</p>' +
-          '</div>' +
-        '</article>'
-      );
+    root.innerHTML = items.map(function (w, i) {
+      return tileHTML(w, GALLERY_SLOTS[i % GALLERY_SLOTS.length], false);
     }).join('');
+    bindFieldHover(root);
+    updateStripBar();
   }
 
-  /* 3. Concept Projects */
+  /* Hover dimming + subtle cursor parallax on tiles (exact original) */
+  function bindFieldHover(field) {
+    if (!field || COARSE) return;
+    field.onmouseleave = function () {
+      field.classList.remove('is-hovering');
+      $$('.tile.is-hot', field).forEach(function (t) {
+        t.classList.remove('is-hot');
+        t.style.setProperty('--px', '0px');
+        t.style.setProperty('--py', '0px');
+      });
+    };
+    $$('.tile', field).forEach(function (tile) {
+      tile.addEventListener('mouseenter', function () {
+        field.classList.add('is-hovering');
+        $$('.tile.is-hot', field).forEach(function (t) { t.classList.remove('is-hot'); });
+        tile.classList.add('is-hot');
+      });
+      tile.addEventListener('mousemove', function (e) {
+        if (RM) return;
+        var r = tile.getBoundingClientRect();
+        var dx = ((e.clientX - r.left) / r.width - 0.5) * -8;
+        var dy = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        tile.style.setProperty('--px', dx.toFixed(1) + 'px');
+        tile.style.setProperty('--py', dy.toFixed(1) + 'px');
+      });
+      tile.addEventListener('mouseleave', function () {
+        tile.classList.remove('is-hot');
+        tile.style.setProperty('--px', '0px');
+        tile.style.setProperty('--py', '0px');
+      });
+    });
+  }
+
+  /* Strip drag & progress bar */
+  var galleryEl = $('#galleryGrid');
+  function updateStripBar() {
+    var bar = $('#stripBar');
+    if (!galleryEl || !bar || activeView !== 'strip') return;
+    var max = galleryEl.scrollWidth - galleryEl.clientWidth;
+    var pct = max > 0 ? (galleryEl.scrollLeft / max) * 400 : 0;
+    bar.style.transform = 'translateX(' + pct.toFixed(1) + '%)';
+  }
+  if (galleryEl) {
+    galleryEl.addEventListener('scroll', updateStripBar, { passive: true });
+    var drag = { on: false, x: 0, sl: 0, moved: false };
+    galleryEl.addEventListener('mousedown', function (e) {
+      if (activeView !== 'strip') return;
+      drag.on = true; drag.x = e.clientX; drag.sl = galleryEl.scrollLeft; drag.moved = false;
+      galleryEl.classList.add('is-drag');
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!drag.on) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 5) drag.moved = true;
+      galleryEl.scrollLeft = drag.sl - dx;
+    });
+    window.addEventListener('mouseup', function () {
+      if (!drag.on) return;
+      drag.on = false;
+      galleryEl.classList.remove('is-drag');
+    });
+  }
+  var stripPrev = $('#stripPrev'), stripNext = $('#stripNext');
+  if (stripPrev) stripPrev.addEventListener('click', function () { if (galleryEl) galleryEl.scrollBy({ left: -360, behavior: 'smooth' }); });
+  if (stripNext) stripNext.addEventListener('click', function () { if (galleryEl) galleryEl.scrollBy({ left: 360, behavior: 'smooth' }); });
+
+  /* Render 3: Concept Projects */
   function renderProjects() {
-    var root = document.getElementById('projectsList');
+    var root = $('#projectsList');
     if (!root) return;
     root.innerHTML = D.conceptProjects.map(function (p) {
       var designs = p.workIds.map(workById).filter(Boolean);
+      var galClass = 'proj__gallery' + (designs.length <= 2 ? ' proj__gallery--two' : '');
       return (
-        '<article class="project" id="project-' + esc(p.id) + '">' +
-          '<div class="project__head">' +
-            '<div>' +
-              '<span class="pill">' + esc(p.badge) + '</span>' +
-              '<h3 class="project__title">' + esc(p.title) + '</h3>' +
-              '<p class="project__sub">' + esc(p.subtitle) + '</p>' +
+        '<article class="proj" id="project-' + esc(p.id) + '">' +
+          '<div class="grid12 proj__head">' +
+            '<div class="proj__tag lbl">' + esc(p.badge) + '</div>' +
+            '<div class="proj__title-wrap">' +
+              '<h3 class="t-d">' + esc(p.title) + '</h3>' +
+              '<p class="proj__sub">' + esc(p.subtitle) + '</p>' +
             '</div>' +
           '</div>' +
-          '<div class="project__meta-grid">' +
-            '<div class="project__box"><h4>Hypothetical brief</h4><p>' + esc(p.brief) + '</p></div>' +
-            '<div class="project__box"><h4>Target audience</h4><p>' + esc(p.audience) + '</p></div>' +
-            '<div class="project__box"><h4>Goal</h4><p>' + esc(p.goal) + '</p></div>' +
+          '<div class="caps">' +
+            '<div class="caps__row"><span class="caps__k">Hypothetical brief</span><span class="caps__v">' + esc(p.brief) + '</span><span class="caps__n">01</span></div>' +
+            '<div class="caps__row"><span class="caps__k">Target audience</span><span class="caps__v">' + esc(p.audience) + '</span><span class="caps__n">02</span></div>' +
+            '<div class="caps__row"><span class="caps__k">Goal</span><span class="caps__v">' + esc(p.goal) + '</span><span class="caps__n">03</span></div>' +
+            '<div class="caps__row"><span class="caps__k">3 content pillars</span><div class="caps__v"><ul class="proj__list">' + p.pillars.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><span class="caps__n">04</span></div>' +
           '</div>' +
-          '<div class="project__box">' +
-            '<h4>3 content pillars</h4>' +
-            '<ul class="project__list">' + p.pillars.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+          '<div class="' + galClass + '">' +
+            designs.map(function (w) { return tileHTML(w, null, false); }).join('') +
           '</div>' +
-          '<div class="project__designs">' +
-            designs.map(function (w) {
-              return (
-                '<button type="button" class="project__design-btn" data-open-work="' + esc(w.id) + '" aria-label="Enlarge ' + esc(w.title) + '">' +
-                  '<img src="' + esc(w.file) + '" alt="' + esc(w.alt) + '" width="' + w.width + '" height="' + w.height + '" loading="lazy" decoding="async">' +
-                  '<div class="project__design-cap">' + esc(w.title) + '</div>' +
-                '</button>'
-              );
+          '<div class="caps proj__captions">' +
+            p.captions.map(function (c, idx) {
+              return '<div class="caps__row"><span class="caps__k">' + esc(c.label) + '</span><span class="caps__v">' + esc(c.text) + '</span><span class="caps__n">C0' + (idx + 1) + '</span></div>';
             }).join('') +
-          '</div>' +
-          '<div class="project__bottom">' +
-            '<div class="project__box">' +
-              '<h4>3 sample captions</h4>' +
-              '<div class="captions-stack">' +
-                p.captions.map(function (c) {
-                  return (
-                    '<div class="caption-card">' +
-                      '<div class="caption-card__lbl">' + esc(c.label) + '</div>' +
-                      '<p class="caption-card__txt">' + esc(c.text) + '</p>' +
-                    '</div>'
-                  );
-                }).join('') +
-              '</div>' +
-            '</div>' +
-            '<div class="project__box">' +
-              '<h4>What I would measure</h4>' +
-              '<ul class="project__list">' + p.metrics.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
-            '</div>' +
+            '<div class="caps__row"><span class="caps__k">What I would measure</span><div class="caps__v"><ul class="proj__list">' + p.metrics.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div><span class="caps__n">KPI</span></div>' +
           '</div>' +
         '</article>'
       );
     }).join('');
+    $$('.proj__gallery', root).forEach(bindFieldHover);
   }
 
-  /* 4. Sample 7-Day Content Calendar */
+  /* Render 4: 7-Day Content Calendar */
   function renderCalendar() {
-    var root = document.getElementById('calendarGrid');
+    var root = $('#calendarGrid');
     if (!root) return;
-    root.innerHTML = D.calendar.map(function (c) {
+    var head =
+      '<div class="lrow lrow--head">' +
+        '<span class="cal-day">Day</span>' +
+        '<span class="cal-fmt">Format</span>' +
+        '<span class="cal-topic">Topic</span>' +
+        '<span class="cal-hook">Hook</span>' +
+        '<span class="cal-cta">CTA</span>' +
+      '</div>';
+    var rows = D.calendar.map(function (c) {
       return (
-        '<article class="cal-card">' +
-          '<div class="cal-card__top">' +
-            '<span class="cal-card__day">' + esc(c.day) + '</span>' +
-            '<span class="cal-card__fmt">' + esc(c.format) + '</span>' +
-          '</div>' +
-          '<div class="cal-card__row"><span class="cal-card__k">Topic</span><span class="cal-card__v">' + esc(c.topic) + '</span></div>' +
-          '<div class="cal-card__row"><span class="cal-card__k">Hook</span><span class="cal-card__v">' + esc(c.hook) + '</span></div>' +
-          '<div class="cal-card__row"><span class="cal-card__k">CTA</span><span class="cal-card__v">' + esc(c.cta) + '</span></div>' +
-        '</article>'
+        '<div class="lrow">' +
+          '<span class="cal-day">' + esc(c.day) + '</span>' +
+          '<span class="cal-fmt">' + esc(c.format) + '</span>' +
+          '<span class="cal-topic"><span class="cal-mob-lbl">Topic</span>' + esc(c.topic) + '</span>' +
+          '<span class="cal-hook"><span class="cal-mob-lbl">Hook</span>' + esc(c.hook) + '</span>' +
+          '<span class="cal-cta"><span class="cal-mob-lbl">CTA</span>' + esc(c.cta) + '</span>' +
+        '</div>'
       );
     }).join('');
-  }
-
-  /* 5. Hooks and Captions Lab */
-  function renderLab() {
-    var root = document.getElementById('labGrid');
-    if (!root) return;
-    root.innerHTML = D.captionLab.map(function (item) {
-      return (
-        '<article class="lab-card">' +
-          '<div class="lab-card__tag">' + esc(item.tag) + '</div>' +
-          '<div class="lab-card__block lab-card__block--weak">' +
-            '<span class="lab-card__lbl">Before (weak)</span>' +
-            '<p>' + esc(item.weak) + '</p>' +
-          '</div>' +
-          '<div class="lab-card__block lab-card__block--better">' +
-            '<span class="lab-card__lbl">After (clearer)</span>' +
-            '<p>' + esc(item.better) + '</p>' +
-          '</div>' +
-          '<p class="lab-card__why"><strong>Why:</strong> ' + esc(item.why) + '</p>' +
-        '</article>'
-      );
-    }).join('');
-  }
-
-  /* 6. How I Work */
-  function renderProcess() {
-    var root = document.getElementById('processGrid');
-    if (!root) return;
-    root.innerHTML = D.process.map(function (s) {
-      return (
-        '<article class="step-card">' +
-          '<span class="step-card__num">' + esc(s.step) + '</span>' +
-          '<h3 class="step-card__name">' + esc(s.name) + '</h3>' +
-          '<p class="step-card__desc">' + esc(s.desc) + '</p>' +
-          '<p class="step-card__deliv">' + esc(s.deliverable) + '</p>' +
-        '</article>'
-      );
-    }).join('');
-  }
-
-  /* 7. Starter Packages */
-  function renderPackages() {
-    var root = document.getElementById('packagesGrid');
-    if (!root) return;
-    root.innerHTML = D.packages.map(function (pkg) {
-      return (
-        '<article class="pkg-card">' +
-          '<span class="eyebrow">' + esc(pkg.tag) + '</span>' +
-          '<h3 class="pkg-card__title">' + esc(pkg.title) + '</h3>' +
-          '<p class="pkg-card__sum">' + esc(pkg.summary) + '</p>' +
-          '<ul class="pkg-card__list">' + pkg.deliverables.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-          '<a href="#contact" class="btn btn--solid pkg-card__cta" data-quote-msg="' + esc(pkg.ctaMessage) + '">Ask for a quote</a>' +
-        '</article>'
-      );
-    }).join('');
-  }
-
-  /* 8. Tools */
-  function renderTools() {
-    var root = document.getElementById('toolsGrid');
-    if (!root) return;
-    root.innerHTML = D.tools.map(function (t) {
-      return (
-        '<article class="tool-card">' +
-          '<h3 class="tool-card__name">' + esc(t.name) + '</h3>' +
-          '<span class="tool-card__role">' + esc(t.role) + '</span>' +
-          '<p class="tool-card__rev">' + esc(t.review) + '</p>' +
-        '</article>'
-      );
-    }).join('');
-  }
-
-  /* 9. About */
-  function renderAbout() {
-    var h = document.getElementById('aboutHeading');
-    var copy = document.getElementById('aboutCopy');
-    if (h) h.textContent = D.about.heading;
-    if (copy) {
-      copy.innerHTML = D.about.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    root.innerHTML = head + rows;
+    if (!COARSE) {
+      root.addEventListener('mouseleave', function () {
+        root.classList.remove('is-hovering');
+        $$('.lrow.is-hot', root).forEach(function (r) { r.classList.remove('is-hot'); });
+      });
+      $$('.lrow:not(.lrow--head)', root).forEach(function (row) {
+        row.addEventListener('mouseenter', function () {
+          root.classList.add('is-hovering');
+          $$('.lrow.is-hot', root).forEach(function (r) { r.classList.remove('is-hot'); });
+          row.classList.add('is-hot');
+        });
+      });
     }
   }
 
-  /* 10. FAQ */
-  function renderFaq() {
-    var root = document.getElementById('faqList');
+  /* Render 5: Hooks & Captions Lab */
+  function renderLab() {
+    var root = $('#labGrid');
     if (!root) return;
-    root.innerHTML = D.faqs.map(function (f) {
+    root.innerHTML = D.captionLab.map(function (item) {
       return (
-        '<details class="faq-item">' +
-          '<summary>' + esc(f.q) + '</summary>' +
-          '<p class="faq-item__a">' + esc(f.a) + '</p>' +
-        '</details>'
+        '<article class="lab-row">' +
+          '<div class="lab-row__tag">' + esc(item.tag) + '</div>' +
+          '<div class="lab-row__weak"><span class="lab-k">Before (weak)</span>' + esc(item.weak) + '</div>' +
+          '<div class="lab-row__better"><span class="lab-k">After (clearer)</span>' + esc(item.better) + '</div>' +
+          '<div class="lab-row__why"><span class="lab-k">Why</span>' + esc(item.why) + '</div>' +
+        '</article>'
       );
     }).join('');
   }
 
-  /* Lightbox (ready for multi-slide carousels later; no swipe when only 1 slide exists) */
-  var lb = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbTitle = document.getElementById('lbTitle');
-  var lbFmt = document.getElementById('lbFmt');
-  var lbNote = document.getElementById('lbNote');
-  var lbAi = document.getElementById('lbAi');
-  var lbNav = document.getElementById('lbSlidesNav');
-  var lbCount = document.getElementById('lbSlideCount');
-  var lbPrev = document.getElementById('lbPrev');
-  var lbNext = document.getElementById('lbNext');
-  var currentItem = null;
-  var currentSlide = 0;
+  /* Render 6: How I Work */
+  function renderProcess() {
+    var root = $('#processGrid');
+    if (!root) return;
+    root.innerHTML = D.process.map(function (s) {
+      return (
+        '<article>' +
+          '<span class="pn">' + esc(s.step) + '</span>' +
+          '<h3>' + esc(s.name) + '</h3>' +
+          '<p>' + esc(s.desc) + '</p>' +
+          '<p class="pdeliv">' + esc(s.deliverable) + '</p>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  /* Render 7: Starter Packages */
+  function renderPackages() {
+    var root = $('#packagesGrid');
+    if (!root) return;
+    root.innerHTML = D.packages.map(function (pkg) {
+      return (
+        '<article class="pkg">' +
+          '<span class="lbl">' + esc(pkg.tag) + '</span>' +
+          '<h3 class="t-d">' + esc(pkg.title) + '</h3>' +
+          '<p class="muted">' + esc(pkg.summary) + '</p>' +
+          '<ul class="pkg__list">' + pkg.deliverables.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+          '<a href="#contact" class="btn-signal pkg__cta" data-quote-msg="' + esc(pkg.ctaMessage) + '">Ask for a quote <span aria-hidden="true">→</span></a>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  /* Render 8: Tools */
+  function renderTools() {
+    var root = $('#toolsGrid');
+    if (!root) return;
+    root.innerHTML = D.tools.map(function (t, i) {
+      return (
+        '<div class="caps__row">' +
+          '<span class="caps__k">' + esc(t.name) + '<br><span class="t-meta muted" style="font-weight:400;">' + esc(t.role) + '</span></span>' +
+          '<span class="caps__v">' + esc(t.review) + '</span>' +
+          '<span class="caps__n">0' + (i + 1) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  /* Render 9: About */
+  function renderAbout() {
+    var h = $('#aboutHeading'), copy = $('#aboutCopy');
+    if (h) h.textContent = D.about.heading;
+    if (copy) copy.innerHTML = D.about.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+  }
+
+  /* Render 10: FAQ (exact original rotating + accordion) */
+  function renderFaq() {
+    var root = $('#faqList');
+    if (!root) return;
+    root.innerHTML = D.faqs.map(function (f, i) {
+      return (
+        '<div class="faq__i" data-faq="' + i + '">' +
+          '<button type="button" class="faq__q" aria-expanded="false">' +
+            '<span>' + esc(f.q) + '</span>' +
+            '<span class="pm" aria-hidden="true">+</span>' +
+          '</button>' +
+          '<div class="faq__a"><div><p>' + esc(f.a) + '</p></div></div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  /* =========================================================
+     LIGHTBOX (exact original Swiss modal + future slides ready)
+     ========================================================= */
+  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbTitle = $('#lbTitle'), lbFmt = $('#lbFmt'),
+      lbDims = $('#lbDims'), lbNote = $('#lbNote'), lbAi = $('#lbAi'),
+      lbNav = $('#lbSlidesNav'), lbCount = $('#lbSlideCount'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext');
+  var currentItem = null, currentSlide = 0;
 
   function updateLightboxSlide() {
     if (!currentItem || !lbImg) return;
     var slides = (currentItem.slides && currentItem.slides.length) ? currentItem.slides : [currentItem.file];
-    var src = slides[currentSlide] || currentItem.file;
-    lbImg.src = src;
+    lbImg.src = slides[currentSlide] || currentItem.file;
     lbImg.alt = currentItem.alt;
     if (lbNav && lbCount) {
       if (slides.length > 1) {
@@ -291,36 +467,106 @@
     currentSlide = 0;
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbFmt) lbFmt.textContent = item.formatLabel;
+    if (lbDims) lbDims.textContent = item.width + ' × ' + item.height + 'px';
     if (lbNote) lbNote.textContent = item.note;
-    if (lbAi) lbAi.style.display = item.aiGenerated ? 'inline-flex' : 'none';
+    if (lbAi) lbAi.style.display = item.aiGenerated ? 'inline-block' : 'none';
     updateLightboxSlide();
-    lb.classList.add('is-open');
+    lb.hidden = false;
     document.body.classList.add('is-modal');
   }
 
   function closeLightbox() {
     if (!lb) return;
-    lb.classList.remove('is-open');
+    lb.hidden = true;
     document.body.classList.remove('is-modal');
     currentItem = null;
   }
 
-  if (lbPrev) {
-    lbPrev.addEventListener('click', function () {
-      if (!currentItem || !currentItem.slides || currentItem.slides.length <= 1) return;
-      currentSlide = (currentSlide - 1 + currentItem.slides.length) % currentItem.slides.length;
-      updateLightboxSlide();
-    });
-  }
-  if (lbNext) {
-    lbNext.addEventListener('click', function () {
-      if (!currentItem || !currentItem.slides || currentItem.slides.length <= 1) return;
-      currentSlide = (currentSlide + 1) % currentItem.slides.length;
-      updateLightboxSlide();
-    });
+  if (lbPrev) lbPrev.addEventListener('click', function () {
+    if (!currentItem || !currentItem.slides || currentItem.slides.length <= 1) return;
+    currentSlide = (currentSlide - 1 + currentItem.slides.length) % currentItem.slides.length;
+    updateLightboxSlide();
+  });
+  if (lbNext) lbNext.addEventListener('click', function () {
+    if (!currentItem || !currentItem.slides || currentItem.slides.length <= 1) return;
+    currentSlide = (currentSlide + 1) % currentItem.slides.length;
+    updateLightboxSlide();
+  });
+
+  /* =========================================================
+     CUSTOM CURSOR + SCROLL REVEAL + HEADER COMPACT
+     ========================================================= */
+  function initCursor() {
+    if (COARSE || RM) return;
+    var cur = $('#cursor'), lbl = $('#cursorLbl');
+    if (!cur) return;
+    document.documentElement.classList.add('has-cursor');
+    var tx = -100, ty = -100, cx = -100, cy = -100;
+    window.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      cur.classList.add('is-on');
+      var hit = e.target.closest('[data-cursor]');
+      var link = e.target.closest('a, button');
+      if (hit) {
+        var text = hit.getAttribute('data-cursor');
+        lbl.textContent = text;
+        cur.style.setProperty('--cw', Math.max(88, text.length * 9 + 28) + 'px');
+        cur.classList.add('is-label');
+        cur.classList.remove('is-link');
+      } else if (link) {
+        cur.classList.remove('is-label');
+        cur.classList.add('is-link');
+      } else {
+        cur.classList.remove('is-label', 'is-link');
+      }
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); });
+    (function loop() {
+      cx += (tx - cx) * 0.24;
+      cy += (ty - cy) * 0.24;
+      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
   }
 
-  /* Global click delegation */
+  function initReveals() {
+    var nodes = $$('.rv');
+    if (RM || !('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.04 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+
+  /* Sticky ctrl border & compact header */
+  var hdr = $('#hdr'), ctrl = $('#workCtrl');
+  window.addEventListener('scroll', function () {
+    if (hdr) hdr.classList.toggle('is-compact', window.scrollY > 40);
+    if (ctrl) ctrl.classList.toggle('is-stuck', ctrl.getBoundingClientRect().top <= (hdr ? hdr.offsetHeight + 2 : 64));
+  }, { passive: true });
+
+  /* Global clicks */
+  var menuBtn = $('#menuBtn'), menu = $('#menu');
+  function toggleMenu(force) {
+    if (!menu || !menuBtn) return;
+    var next = typeof force === 'boolean' ? force : menu.hidden;
+    menu.hidden = !next;
+    requestAnimationFrame(function () { menu.classList.toggle('is-open', next); });
+    menuBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    menuBtn.textContent = next ? 'Close' : 'Menu';
+    document.body.classList.toggle('is-modal', next);
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function () { toggleMenu(); });
+  if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) toggleMenu(false); });
+
   document.addEventListener('click', function (e) {
     var filterBtn = e.target.closest('[data-filter]');
     if (filterBtn) {
@@ -329,52 +575,44 @@
       renderGallery();
       return;
     }
-
+    var viewBtn = e.target.closest('[data-view-mode]');
+    if (viewBtn) {
+      activeView = viewBtn.getAttribute('data-view-mode');
+      $$('[data-view-mode]').forEach(function (b) {
+        var on = b === viewBtn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderGallery();
+      return;
+    }
     var openBtn = e.target.closest('[data-open-work]');
     if (openBtn) {
       openLightbox(openBtn.getAttribute('data-open-work'));
       return;
     }
-
-    if (e.target.closest('#lbClose') || e.target === lb) {
+    if (e.target.closest('[data-lb-close]')) {
       closeLightbox();
       return;
     }
-
-    var quoteBtn = e.target.closest('[data-quote-msg]');
-    if (quoteBtn) {
-      var msgBox = document.getElementById('contactMessage');
-      if (msgBox && !msgBox.value.trim()) {
-        msgBox.value = quoteBtn.getAttribute('data-quote-msg');
-      }
+    var faqBtn = e.target.closest('.faq__q');
+    if (faqBtn) {
+      var item = faqBtn.closest('.faq__i');
+      var open = item.classList.toggle('is-open');
+      faqBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       return;
     }
+    var quoteBtn = e.target.closest('[data-quote-msg]');
+    if (quoteBtn) {
+      var msgBox = $('#contactMessage');
+      if (msgBox && !msgBox.value.trim()) msgBox.value = quoteBtn.getAttribute('data-quote-msg');
+    }
   });
-
-  /* Mobile drawer */
-  var menuBtn = document.getElementById('menuBtn');
-  var drawer = document.getElementById('mobileDrawer');
-  function toggleDrawer(force) {
-    if (!drawer || !menuBtn) return;
-    var next = typeof force === 'boolean' ? force : !drawer.classList.contains('is-open');
-    drawer.classList.toggle('is-open', next);
-    menuBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
-    menuBtn.textContent = next ? 'Close' : 'Menu';
-    document.body.classList.toggle('is-modal', next);
-  }
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () { toggleDrawer(); });
-  }
-  if (drawer) {
-    drawer.addEventListener('click', function (e) {
-      if (e.target.closest('a')) toggleDrawer(false);
-    });
-  }
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeLightbox();
-      toggleDrawer(false);
+      toggleMenu(false);
     }
   });
 
@@ -390,4 +628,6 @@
   renderTools();
   renderAbout();
   renderFaq();
+  initCursor();
+  runLoader(initReveals);
 })();
