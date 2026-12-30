@@ -33,7 +33,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -76,286 +76,309 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="hdr" id="top">
-    <div class="wrap hdr__in">
-      <a class="logo" href="#top" aria-label="Aiman — Back to top">
-        <img class="logo__img" src="src/assets/images/aiman-logo.webp" alt="Aiman." width="160" height="106">
-      </a>
-
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#work">Designs</a>
-        <a href="#projects">Projects</a>
-        <a href="#calendar">Calendar</a>
-        <a href="#lab">Caption Lab</a>
-        <a href="#process">Process</a>
-        <a href="#packages">Packages</a>
-        <a href="#about">About</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div class="hdr__actions">
-        <a class="btn btn--ghost btn--sm hdr__cta-desk" href="#contact">Ask for a quote</a>
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+<body class="is-loading">
+  <!-- Intro Pixel Loader -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Aiman portfolio">
+    <div class="loader__box">
+      <div class="loader__top">
+        <span class="loader__brand">AIMAN</span>
+        <span class="loader__pct tnum" id="loaderPct">00%</span>
+      </div>
+      <div class="loader__track" id="loaderTrack" aria-hidden="true"></div>
+      <div class="loader__foot">
+        <span class="loader__sprite" id="loaderSprite" aria-hidden="true"></span>
+        <span class="loader__msg" id="loaderMsg">Sequencing the grid...</span>
       </div>
     </div>
+  </div>
+
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="hdr" id="hdr">
+    <a class="logo" href="#top" aria-label="Aiman — Index">
+      <img class="logo__img" src="src/assets/images/aiman-logo.webp" alt="Aiman." width="160" height="106">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Designs</a>
+      <a href="#projects">Projects</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#lab">Lab</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="hdr__cta" href="#contact">Ask for a quote <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
-  <div class="drawer" id="mobileDrawer" aria-label="Mobile navigation">
-    <nav class="drawer__nav">
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
       <a href="#work">Selected Designs</a>
       <a href="#projects">Concept Projects</a>
       <a href="#calendar">7-Day Calendar</a>
-      <a href="#lab">Hooks &amp; Captions Lab</a>
+      <a href="#lab">Caption Lab</a>
       <a href="#process">How I Work</a>
       <a href="#packages">Starter Packages</a>
       <a href="#tools">Tools</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Ask for a quote →</a>
     </nav>
-    <div class="drawer__foot">
-      <span>Beginner freelancer · Bangladesh (UTC+6)</span>
-      <a href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com</a>
-    </div>
+    <p class="menu__foot">
+      <a class="ul" href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com</a> ·
+      <a class="arrlink ul" href="https://www.linkedin.com/in/aimansocial" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><br>
+      Beginner freelancer · Bangladesh (Remote)
+    </p>
   </div>
 
-  <main id="main">
+  <main id="view" class="view" tabindex="-1">
     <!-- 1. Hero -->
-    <section class="hero" aria-labelledby="heroHeading">
-      <div class="wrap hero__grid">
-        <div>
-          <div class="hero__meta">
-            <span class="pill">Beginner freelancer, open to starter projects</span>
-            <span class="pill">Bangladesh · Remote</span>
-          </div>
-          <h1 class="hero__h1" id="heroHeading">I plan and design Instagram &amp; Facebook content for fashion and beauty brands.</h1>
-          <p class="hero__sub">Clean layouts, readable mobile typography, and structured weekly content plans — shown honestly through self-initiated practice work.</p>
-          <div class="hero__cta">
-            <a class="btn btn--solid" href="#work">View selected designs</a>
-            <a class="btn btn--ghost" href="#contact">Ask for a quote</a>
+    <section class="hero" id="top" aria-labelledby="heroHeading">
+      <div class="grid12 hero__top t-meta">
+        <div class="hero__coords">
+          <div class="lbl">Location</div>
+          <div>Bangladesh · Remote</div>
+        </div>
+        <ul class="hero__now">
+          <li><span class="muted">Status</span><span>Beginner freelancer, open to starter projects</span></li>
+          <li><span class="muted">Focus</span><span>Instagram &amp; Facebook · Fashion &amp; Beauty</span></li>
+        </ul>
+        <div class="hero__avail">
+          <div class="lbl">Note</div>
+          <div class="muted">Self-initiated practice work, zero fake metrics</div>
+        </div>
+      </div>
+
+      <div class="grid12 hero__base">
+        <div class="hero__id">
+          <h1 class="t-xl" id="heroHeading">I plan and design Instagram &amp; Facebook content for fashion and beauty brands.</h1>
+        </div>
+        <div class="hero__line">
+          <p class="muted">Clean layouts, readable mobile typography, and structured weekly content plans — built honestly through self-initiated practice.</p>
+          <div class="hero__actions">
+            <a class="btn-signal" href="#work">View selected designs <span aria-hidden="true">→</span></a>
+            <a class="arrlink ul" href="#contact">Ask for a quote <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="hero__collage" id="heroCollage" aria-label="Four selected designs"></div>
       </div>
     </section>
 
-    <!-- 2. Selected Designs -->
-    <section class="sec" id="work" aria-labelledby="workHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">01 · Gallery</span>
-            <h2 class="sec__title" id="workHeading">Selected Designs</h2>
-          </div>
-          <p class="sec__lead">Tap any design to view it full-size without cropping. None of the photography shown is my own photography — these pieces showcase my graphic design, typography, and layout work.</p>
-        </div>
+    <!-- Hero 4-design staggered editorial collage -->
+    <div class="hero-collage rv">
+      <div class="hero-collage__bar">
+        <span class="lbl">Featured · 04 Selected Pieces</span>
+        <span class="t-meta muted">Tap any design to enlarge uncropped</span>
+      </div>
+      <div class="field" data-view="mosaic" id="heroCollage" aria-label="Four selected designs"></div>
+    </div>
 
-        <div class="filters" id="galleryFilters" role="group" aria-label="Filter designs by format"></div>
-        <div class="gallery" id="galleryGrid"></div>
+    <!-- 2. Selected Designs (Original sticky ctrl + blist + dbox + kinetic field) -->
+    <section id="work" aria-labelledby="workHeading" style="padding-top: 64px;">
+      <div class="ctrl grid12" id="workCtrl">
+        <div class="ctrl__title lbl" id="workHeading" role="heading" aria-level="2">01 · Selected Designs</div>
+        <div class="ctrl__filters blist" id="galleryFilters" role="group" aria-label="Filter designs by format"></div>
+        <div class="ctrl__views">
+          <div class="dbox" id="viewSwitch" role="group" aria-label="Gallery layout">
+            <button type="button" class="is-on" data-view-mode="mosaic" aria-pressed="true">Mosaic</button>
+            <button type="button" data-view-mode="grid" aria-pressed="false">Grid</button>
+            <button type="button" data-view-mode="strip" aria-pressed="false">Strip</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap" style="padding-top: 12px;">
+        <p class="t-meta muted">Tap any design to view it full-size without cropping. None of the photography shown is my own photography — these pieces showcase my graphic design, typography, and layout work.</p>
+      </div>
+
+      <div class="field" data-view="mosaic" id="galleryGrid"></div>
+      <div class="strip-nav" id="stripNav" aria-label="Scroll strip">
+        <button type="button" id="stripPrev">← Prev</button>
+        <div class="bar"><i id="stripBar"></i></div>
+        <button type="button" id="stripNext">Next →</button>
       </div>
     </section>
 
     <!-- 3. Concept Projects -->
-    <section class="sec" id="projects" aria-labelledby="projectsHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">02 · Strategy &amp; Direction</span>
-            <h2 class="sec__title" id="projectsHeading">Concept Projects</h2>
-          </div>
-          <p class="sec__lead">Two self-initiated practice studies showing how I pair a hypothetical brief, content pillars, visual layouts, and captions together.</p>
+    <section class="sec rv" id="projects" aria-labelledby="projectsHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="projectsHeading" role="heading" aria-level="2">02 · Concept Projects</div>
+        <div class="sec__intro">
+          <p class="t-d">Two self-initiated practice studies pairing a hypothetical brief, content pillars, visual layouts, and sample captions.</p>
         </div>
-        <div class="projects" id="projectsList"></div>
       </div>
+      <div id="projectsList"></div>
     </section>
 
     <!-- 4. Sample 7-Day Content Calendar -->
-    <section class="sec" id="calendar" aria-labelledby="calendarHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">03 · Planning Sample</span>
-            <h2 class="sec__title" id="calendarHeading">Sample 7-Day Content Calendar</h2>
-          </div>
-          <p class="sec__lead">An example organic Instagram &amp; Facebook week for a fashion and skincare brand — organized by day, format, topic, opening hook, and CTA.</p>
+    <section class="sec rv" id="calendar" aria-labelledby="calendarHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="calendarHeading" role="heading" aria-level="2">03 · 7-Day Calendar</div>
+        <div class="sec__intro">
+          <p class="t-d">Sample 7-Day Content Calendar</p>
+          <p>An example organic Instagram &amp; Facebook week for a fashion and skincare brand — organized by day, format, topic, opening hook, and CTA.</p>
         </div>
-        <div class="cal-grid" id="calendarGrid"></div>
       </div>
+      <div class="ledger" id="calendarGrid"></div>
     </section>
 
     <!-- 5. Hooks and Captions Lab -->
-    <section class="sec" id="lab" aria-labelledby="labHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">04 · Writing Samples</span>
-            <h2 class="sec__title" id="labHeading">Hooks &amp; Captions Lab</h2>
-          </div>
-          <p class="sec__lead">Six before-and-after writing samples showing how small edits turn generic captions into clearer hooks and stronger calls to action.</p>
+    <section class="sec rv" id="lab" aria-labelledby="labHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="labHeading" role="heading" aria-level="2">04 · Caption Lab</div>
+        <div class="sec__intro">
+          <p class="t-d">Hooks &amp; Captions Lab — Writing Samples</p>
+          <p>Six before-and-after writing samples showing how small edits turn generic lines into clearer hooks and stronger calls to action.</p>
         </div>
-        <div class="lab-grid" id="labGrid"></div>
       </div>
+      <div id="labGrid"></div>
     </section>
 
     <!-- 6. How I Work -->
-    <section class="sec" id="process" aria-labelledby="processHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">05 · Workflow</span>
-            <h2 class="sec__title" id="processHeading">How I Work</h2>
-          </div>
-          <p class="sec__lead">Five clear steps from first brief to final folder so you always know what happens next and what you receive.</p>
+    <section class="sec rv" id="process" aria-labelledby="processHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="processHeading" role="heading" aria-level="2">05 · How I Work</div>
+        <div class="sec__intro">
+          <p class="t-d">Five clear steps from first brief to final folder.</p>
         </div>
-        <div class="steps" id="processGrid"></div>
       </div>
+      <div class="pillars-grid" id="processGrid"></div>
     </section>
 
     <!-- 7. Starter Packages -->
-    <section class="sec" id="packages" aria-labelledby="packagesHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">06 · Scope</span>
-            <h2 class="sec__title" id="packagesHeading">Starter Packages</h2>
-          </div>
-          <p class="sec__lead">Small, focused starting scopes designed for brands that want to test working together without a long commitment.</p>
+    <section class="sec rv" id="packages" aria-labelledby="packagesHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="packagesHeading" role="heading" aria-level="2">06 · Starter Packages</div>
+        <div class="sec__intro">
+          <p class="t-d">Small, focused starting scopes with no long commitment.</p>
         </div>
-        <div class="pkg-grid" id="packagesGrid"></div>
       </div>
+      <div class="pkgs" id="packagesGrid"></div>
     </section>
 
     <!-- 8. Tools -->
-    <section class="sec" id="tools" aria-labelledby="toolsHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">07 · Stack</span>
-            <h2 class="sec__title" id="toolsHeading">Tools I Use</h2>
-          </div>
-          <p class="sec__lead">The apps I work with day to day and my honest take on where each one helps.</p>
+    <section class="sec rv" id="tools" aria-labelledby="toolsHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="toolsHeading" role="heading" aria-level="2">07 · Tools</div>
+        <div class="sec__intro">
+          <p class="t-d">The apps I work with day to day — and my honest review of each.</p>
         </div>
-        <div class="tools-grid" id="toolsGrid"></div>
       </div>
+      <div id="toolsGrid"></div>
     </section>
 
     <!-- 9. About -->
-    <section class="sec" id="about" aria-labelledby="aboutSectionHeading">
-      <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <span class="eyebrow">08 · About</span>
-            <h2 class="sec__title" id="aboutSectionHeading">About Aiman</h2>
-          </div>
+    <section class="sec rv" id="about" aria-labelledby="aboutSectionHeading">
+      <div class="grid12 about-grid">
+        <div class="sec__lbl lbl" id="aboutSectionHeading" role="heading" aria-level="2">08 · About</div>
+        <div class="about-lead">
+          <p class="t-d" id="aboutHeading"></p>
         </div>
-        <div class="about-box">
-          <div>
-            <h3 class="about-box__h" id="aboutHeading"></h3>
-            <div class="about-box__facts">
-              <span><strong>Location:</strong> Bangladesh (UTC+6, remote worldwide)</span>
-              <span><strong>Status:</strong> Beginner freelancer, open to starter projects</span>
-              <span><strong>Focus:</strong> Organic Instagram &amp; Facebook content for fashion &amp; beauty</span>
-            </div>
-          </div>
-          <div class="about-box__copy" id="aboutCopy"></div>
+        <div class="about-copy" id="aboutCopy"></div>
+        <div class="about-meta">
+          <div><strong>Location</strong>Bangladesh (UTC+6, remote worldwide)</div>
+          <div><strong>Status</strong>Beginner freelancer, open to starter projects</div>
+          <div><strong>Focus</strong>Organic Instagram &amp; Facebook for fashion &amp; beauty</div>
         </div>
       </div>
     </section>
 
-    <!-- 10. FAQ & Contact -->
-    <section class="sec" id="faq" aria-labelledby="faqHeading">
-      <div class="wrap faq-contact">
-        <div>
-          <span class="eyebrow">09 · Questions</span>
-          <h2 class="sec__title" id="faqHeading" style="margin-bottom: 20px;">FAQ</h2>
-          <div class="faq-list" id="faqList"></div>
-        </div>
+    <!-- 10. FAQ -->
+    <section class="sec rv" id="faq" aria-labelledby="faqHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="faqHeading" role="heading" aria-level="2">09 · FAQ</div>
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
 
-        <div class="contact-card" id="contact">
-          <span class="eyebrow">10 · Contact</span>
-          <h2 class="sec__title">Ask for a quote</h2>
-          <p class="sec__lead" style="margin-top: 8px;">Share a few details about your brand and what you need. I reply within 24 hours.</p>
+    <!-- 10b. Contact -->
+    <section class="contact-sec rv" id="contact" aria-labelledby="contactHeading">
+      <div class="grid12">
+        <div class="sec__lbl lbl" id="contactHeading" role="heading" aria-level="2">10 · Contact</div>
+        <div class="contact-body">
+          <p class="t-d">Ask for a quote — share a few details about your brand and starter project.</p>
+          <p class="muted" style="margin-top: 10px;">I reply within 24 hours. Prefer email directly? <a class="ul" href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com</a></p>
 
-          <form class="form" id="contactForm" novalidate>
+          <form class="cform" id="contactForm" novalidate>
             <div class="hp-field" aria-hidden="true">
               <label for="website">Website</label>
               <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field">
+            <div class="cfield">
               <label for="contactName">Name</label>
               <input type="text" id="contactName" name="name" required autocomplete="name" placeholder="Your name">
             </div>
 
-            <div class="field">
+            <div class="cfield">
               <label for="contactEmail">Email</label>
               <input type="email" id="contactEmail" name="email" required autocomplete="email" placeholder="you@brand.com">
             </div>
 
-            <div class="field">
+            <div class="cfield">
               <label for="contactMessage">Message</label>
               <textarea id="contactMessage" name="message" required placeholder="Tell me about your brand, platform, and starter project..."></textarea>
             </div>
 
-            <button class="btn btn--solid" type="submit">Send message</button>
+            <div class="cform__actions">
+              <button class="btn-signal" type="submit">Send message <span aria-hidden="true">→</span></button>
+              <a class="arrlink ul t-meta muted" href="mailto:aimansmmanager@gmail.com">Or email directly <span aria-hidden="true">↗</span></a>
+            </div>
             <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
           </form>
-
-          <p class="contact-direct">
-            Prefer email directly? <a href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com</a>
-          </p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="ftr">
-    <div class="wrap ftr__grid">
-      <div class="ftr__col">
-        <span class="ftr__lbl">Designer</span>
-        <span>Aiman (@aimansocial)</span>
-      </div>
-      <div class="ftr__col">
-        <span class="ftr__lbl">Based in</span>
-        <span>Bangladesh · Remote</span>
-      </div>
-      <div class="ftr__col">
-        <span class="ftr__lbl">Email</span>
-        <a href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com</a>
-      </div>
-      <div class="ftr__col">
-        <span class="ftr__lbl">Links</span>
-        <a href="https://www.linkedin.com/in/aimansocial" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      </div>
+  <footer class="ftr" id="ftr">
+    <div class="ftr__row">
+      <div class="ftr__pair"><span class="lbl">Designer</span><span>Aiman (@aimansocial)</span></div>
+      <div class="ftr__pair"><span class="lbl">Based in</span><span>Bangladesh · Remote</span></div>
+      <div class="ftr__pair"><span class="lbl">Write</span><a class="arrlink ul" href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com <span aria-hidden="true">→</span></a></div>
+      <div class="ftr__pair"><span class="lbl">LinkedIn</span><a class="arrlink ul" href="https://www.linkedin.com/in/aimansocial" target="_blank" rel="noopener noreferrer">linkedin.com/in/aimansocial <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="ftr__base">
+      <span class="muted">Aiman — Beginner Freelance Social Media Content Designer</span>
+      <span class="ftr__glyphs" aria-hidden="true">IG · FB · 1:1 · 4:5 · 9:16</span>
     </div>
   </footer>
 
-  <!-- Lightbox modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <!-- Original Swiss Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox__backdrop" data-lb-close></div>
     <div class="lightbox__panel">
-      <div class="lightbox__media">
-        <img id="lbImg" src="" alt="">
-        <div class="lightbox__slides-nav" id="lbSlidesNav">
-          <button type="button" class="btn btn--ghost btn--sm" id="lbPrev" aria-label="Previous slide">← Prev</button>
-          <span id="lbSlideCount">1 / 1</span>
-          <button type="button" class="btn btn--ghost btn--sm" id="lbNext" aria-label="Next slide">Next →</button>
+      <div class="lightbox__bar">
+        <div class="lightbox__meta">
+          <span id="lbFmt">Format</span>
+          <span aria-hidden="true">·</span>
+          <span class="tnum" id="lbDims"></span>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" class="lb-btn lb-btn--close" data-lb-close aria-label="Close preview">Close ×</button>
         </div>
       </div>
-      <div class="lightbox__info">
-        <div class="lightbox__top">
-          <span class="work-card__fmt" id="lbFmt"></span>
-          <button type="button" class="lightbox__close" id="lbClose" aria-label="Close preview">Close ✕</button>
+      <div class="lightbox__body">
+        <div class="lightbox__stage">
+          <img id="lbImg" src="" alt="">
+          <div class="lightbox__slides" id="lbSlidesNav">
+            <button type="button" class="lb-btn" id="lbPrev" aria-label="Previous slide">← Prev</button>
+            <span class="tnum" id="lbSlideCount">1 / 1</span>
+            <button type="button" class="lb-btn" id="lbNext" aria-label="Next slide">Next →</button>
+          </div>
         </div>
-        <span class="pill pill--ai" id="lbAi" style="display:none; align-self:flex-start;">AI-generated image</span>
-        <h3 class="lightbox__title" id="lbTitle"></h3>
-        <p class="lightbox__note" id="lbNote"></p>
+        <div class="lightbox__info">
+          <span class="tile__ai" id="lbAi" style="display:none; align-self:flex-start;">AI-generated image</span>
+          <h2 class="t-d" id="lbTitle">Design Title</h2>
+          <p class="lightbox__desc" id="lbNote"></p>
+          <p class="t-meta muted">Graphic design &amp; layout sample — photography shown is not my own photography.</p>
+        </div>
       </div>
     </div>
   </div>
 
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__lbl" id="cursorLbl"></span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
