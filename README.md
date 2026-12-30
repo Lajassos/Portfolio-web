@@ -1,6 +1,6 @@
 # Aiman | Portfolio
 
-Live site: [https://lajassos.github.io/portfolio/](https://lajassos.github.io/portfolio/)
+Live site: [https://aimansocial.github.io/portfolio/](https://aimansocial.github.io/portfolio/)
 
 Static editorial portfolio for Aiman, an organic Instagram and Facebook social media manager working with fashion, beauty, and lifestyle brands.
 
