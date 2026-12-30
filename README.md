@@ -1,52 +1,22 @@
-# Aiman | Portfolio
+# Aiman — Social Media Content Design Portfolio
 
-Live site: [https://aimansocial.github.io/portfolio/](https://aimansocial.github.io/portfolio/)
+Live site: **https://aimansocial.github.io/portfolio/**
 
-Static editorial portfolio for Aiman, an organic Instagram and Facebook social media manager working with fashion, beauty, and lifestyle brands.
+Vanilla HTML, CSS, and JavaScript portfolio for **Aiman**, a beginner freelance Instagram and Facebook content designer based in Bangladesh, open to starter projects for fashion and beauty brands.
 
-## Sections
+## Structure
 
-- **Index (`#home`)**: Hero overview, organic portfolio metrics, filterable campaign showcase (Mosaic, Grid, and Strip views), approach, and services.
-- **Work (`#work`)**: Full brand ledger across active retainers and archive accounts with live hover previews and sorting.
-- **Formats (`#formats`)**: Repeatable Reels, Carousel, Story, and Facebook format gallery with lightbox inspection and hook blueprints.
-- **Case Studies (`#case/<slug>`)**: Detailed campaign breakdowns with editorial layouts, copy specimens, colour swatches, and organic outcomes.
-- **About (`#about`)**: Studio overview, operating principles, interactive monogram grid, and milestones.
-- **Contact (`#contact`)**: Interactive retainer brief form with currency switcher, timezone desk clocks, and FAQ.
-- **Owner Studio (`#edit`)**: Local content and media editor.
+- `index.html` — Semantic 10-section page with Open Graph, Twitter Card, and JSON-LD structured data
+- `styles.css` — Lilac (`#DAA9E1`) and charcoal (`#171111`) Swiss editorial styling, responsive at 360px, 390px, and 1366px
+- `data.js` — Single source of truth for all designs, concept projects, 7-day calendar, caption lab, workflow, starter packages, tools, about copy, and FAQs
+- `app.js` — Gallery filtering, tap-to-enlarge uncropped lightbox, mobile menu, and future multi-slide carousel support
+- `webhook.js` — Contact form submission via Activepieces webhook with honeypot spam check and direct email fallback (`aimansmmanager@gmail.com`)
+- `src/assets/work/` — WebP portfolio designs (never cropped)
+- `src/assets/brand/` — Header logo (`aiman-logo.webp`) and Open Graph preview (`og-preview.jpg`)
+- `favicon.png`, `apple-touch-icon.png` — Browser and mobile icons from the `Aiman.` logo
 
-## Project Structure
+## Updating Content Later
 
-```text
-.
-├── index.html          # Main entry point and modal/navigation shell
-├── styles.css          # Swiss editorial styles and responsive layout rules
-├── data.js             # Portfolio copy, case studies, formats, and FAQ data
-├── app.js              # Hash router, FLIP layout animations, lightbox, and views
-├── plates.js           # Procedural canvas art direction plates
-├── media_override.js   # Local image override layer for campaign plates
-├── editor.js           # Private Owner Studio editor
-├── webhook.js          # Contact brief submission hook
-└── src/assets/images/  # Campaign and studio photography
-```
-
-## Local Preview
-
-Because the site is built with vanilla HTML, CSS, and JavaScript, you can preview it locally with any static file server:
-
-```bash
-# Python
-python3 -m http.server 8000
-
-# or Node
-npx serve .
-```
-
-Then open `http://localhost:8000` in your browser.
-
-## Deployment
-
-Deployed via GitHub Pages directly from the `main` branch.
-
-## License
-
-Released under the [MIT License](LICENSE).
+- **Add inner slides to a carousel:** Upload the extra `.webp` files into `src/assets/work/` and add their paths to that item's `slides: [...]` array in `data.js`. The lightbox automatically enables Previous/Next controls when more than one slide is listed.
+- **Label an AI-generated image:** Set `aiGenerated: true` on any work item in `data.js` to display an `AI-generated image` badge on the card and in the lightbox.
+- **Add new designs:** Convert the image to `.webp`, drop it into `src/assets/work/`, and add an entry in `data.js`. Any empty filter category hides automatically.
