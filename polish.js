@@ -1,4 +1,4 @@
-/* AIMAN — Targeted UI & rendering polish (carousel card fit + SVG chip icons). */
+/* AIMAN — Targeted UI & rendering polish (carousel card fit, SVG chip icons, clickable contact email). */
 (function () {
   var CYCLE_SVG =
     '<svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" ' +
@@ -39,12 +39,36 @@
     }
   }
 
+  /* 3. Turn plain-text email below #contact form into a clickable mailto: link */
+  function upgradeContactEmail(root) {
+    var spans = (root || document).querySelectorAll('.letter__actions .t-meta');
+    for (var i = 0; i < spans.length; i++) {
+      var el = spans[i];
+      if (el.querySelector('a')) continue;
+      var match = (el.textContent || '').match(/^or email\s+([^\s]+@[^\s]+)$/i);
+      if (match) {
+        var addr = match[1];
+        el.textContent = 'or email ';
+        var a = document.createElement('a');
+        a.className = 'arrlink ul';
+        a.href = 'mailto:' + addr;
+        a.textContent = addr;
+        el.appendChild(a);
+      }
+    }
+  }
+
+  function applyDomFixes(root) {
+    upgradeChipIcons(root);
+    upgradeContactEmail(root);
+  }
+
   function init() {
-    upgradeChipIcons(document);
+    applyDomFixes(document);
     var view = document.getElementById('view');
     if (view && 'MutationObserver' in window) {
       new MutationObserver(function () {
-        upgradeChipIcons(view);
+        applyDomFixes(view);
       }).observe(view, { childList: true, subtree: true });
     }
   }
