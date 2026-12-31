@@ -166,28 +166,36 @@
     );
   }
 
-  /* Render 1: Hero Collage */
+  /* Render 1: Hero Collage (4 unique featured pieces) */
+  function heroWork() {
+    return D.work.filter(function (w) { return w.placement ? w.placement === 'hero' : !!w.hero; });
+  }
+  function galleryWork() {
+    return D.work.filter(function (w) { return w.placement ? w.placement === 'gallery' : !w.hero; });
+  }
+
   function renderHeroCollage() {
     var root = $('#heroCollage');
     if (!root) return;
-    var items = D.work.filter(function (w) { return w.hero; }).slice(0, 4);
+    var items = heroWork().slice(0, 4);
     root.innerHTML = items.map(function (w, i) { return tileHTML(w, HERO_SLOTS[i], true); }).join('');
     bindFieldHover(root);
   }
 
-  /* Render 2: Selected Designs + Filters + View Switcher */
+  /* Render 2: Selected Designs + Filters + View Switcher (unique non-repeating items) */
   var activeFilter = 'all';
   var activeView = 'mosaic';
 
   function renderFilters() {
     var root = $('#galleryFilters');
     if (!root) return;
+    var pool = galleryWork();
     var visible = D.filters.filter(function (f) {
-      if (f.id === 'all') return D.work.length > 0;
-      return D.work.some(function (w) { return w.category === f.id; });
+      if (f.id === 'all') return pool.length > 0;
+      return pool.some(function (w) { return w.category === f.id; });
     });
     root.innerHTML = visible.map(function (f) {
-      var count = f.id === 'all' ? D.work.length : D.work.filter(function (w) { return w.category === f.id; }).length;
+      var count = f.id === 'all' ? pool.length : pool.filter(function (w) { return w.category === f.id; }).length;
       return (
         '<button type="button" class="' + (activeFilter === f.id ? 'is-on' : '') + '" data-filter="' + esc(f.id) + '" aria-pressed="' + (activeFilter === f.id ? 'true' : 'false') + '">' +
           esc(f.label) + ' <sup class="tnum">' + count + '</sup>' +
@@ -204,9 +212,10 @@
     root.setAttribute('data-view', activeView);
     if (stripNav) stripNav.classList.toggle('is-on', activeView === 'strip');
 
+    var pool = galleryWork();
     var items = activeFilter === 'all'
-      ? D.work
-      : D.work.filter(function (w) { return w.category === activeFilter; });
+      ? pool
+      : pool.filter(function (w) { return w.category === activeFilter; });
 
     root.innerHTML = items.map(function (w, i) {
       return tileHTML(w, GALLERY_SLOTS[i % GALLERY_SLOTS.length], false);
