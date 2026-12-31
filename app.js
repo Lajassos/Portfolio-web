@@ -20,8 +20,8 @@
     return D.work.find(function (w) { return w.id === id; });
   }
 
-  /* =========================================================
-     1. INTRO PIXEL LOADER (exact original feel)
+  /* ==========================================================
+     1. INTRO PIXEL LOADEP (exact original feel)
      ========================================================= */
   function runLoader(onDone) {
     var el = $('#loader');
@@ -56,7 +56,7 @@
     ];
     function drawSprite(idx) {
       var f = FRAMES[idx % FRAMES.length];
-      for (var k = 0; k < 25; k++) sprDots[k].classList.toggle('is-on', !!f[k]);
+      for (var k = 0; k < 25; k++) sprDots[k].classList.toggle('is-on', !f[k]);
     }
     var lastMsg = -1;
     function setMsg(idx) {
@@ -249,24 +249,27 @@
     var pct = max > 0 ? (galleryEl.scrollLeft / max) * 400 : 0;
     bar.style.transform = 'translateX(' + pct.toFixed(1) + '%)';
   }
+  var stripDrag = { on: false, x: 0, sl: 0, moved: false };
   if (galleryEl) {
     galleryEl.addEventListener('scroll', updateStripBar, { passive: true });
-    var drag = { on: false, x: 0, sl: 0, moved: false };
     galleryEl.addEventListener('mousedown', function (e) {
       if (activeView !== 'strip') return;
-      drag.on = true; drag.x = e.clientX; drag.sl = galleryEl.scrollLeft; drag.moved = false;
+      stripDrag.on = true; stripDrag.x = e.clientX; stripDrag.sl = galleryEl.scrollLeft; stripDrag.moved = false;
       galleryEl.classList.add('is-drag');
     });
     window.addEventListener('mousemove', function (e) {
-      if (!drag.on) return;
-      var dx = e.clientX - drag.x;
-      if (Math.abs(dx) > 5) drag.moved = true;
-      galleryEl.scrollLeft = drag.sl - dx;
+      if (!stripDrag.on) return;
+      var dx = e.clientX - stripDrag.x;
+      if (Math.abs(dx) > 5) stripDrag.moved = true;
+      galleryEl.scrollLeft = stripDrag.sl - dx;
     });
     window.addEventListener('mouseup', function () {
-      if (!drag.on) return;
-      drag.on = false;
+      if (!stripDrag.on) return;
+      stripDrag.on = false;
       galleryEl.classList.remove('is-drag');
+      if (stripDrag.moved) {
+        setTimeout(function () { stripDrag.moved = false; }, 0);
+      }
     });
   }
   var stripPrev = $('#stripPrev'), stripNext = $('#stripNext');
@@ -546,12 +549,30 @@
     nodes.forEach(function (n) { io.observe(n); });
   }
 
-  /* Sticky ctrl border & compact header */
+  /* Sticky ctrl border, compact header & active nav link */
   var hdr = $('#hdr'), ctrl = $('#workCtrl');
+  var navLinks = $$('.nav a[href^="#"]');
+  var navTargets = navLinks.map(function (a) {
+    return { link: a, el: $(a.getAttribute('href')) };
+  }).filter(function (x) { return x.el; });
+
+  function updateNavActive() {
+    if (!navTargets.length) return;
+    var offset = (hdr ? hdr.offsetHeight : 62) + 80;
+    var y = window.scrollY + offset;
+    var current = null;
+    for (var i = 0; i < navTargets.length; i++) {
+      if (navTargets[i].el.offsetTop <= y) current = navTargets[i].link;
+    }
+    navLinks.forEach(function (a) { a.classList.toggle('is-on', a === current); });
+  }
+
   window.addEventListener('scroll', function () {
     if (hdr) hdr.classList.toggle('is-compact', window.scrollY > 40);
     if (ctrl) ctrl.classList.toggle('is-stuck', ctrl.getBoundingClientRect().top <= (hdr ? hdr.offsetHeight + 2 : 64));
+    updateNavActive();
   }, { passive: true });
+  updateNavActive();
 
   /* Global clicks */
   var menuBtn = $('#menuBtn'), menu = $('#menu');
@@ -588,6 +609,7 @@
     }
     var openBtn = e.target.closest('[data-open-work]');
     if (openBtn) {
+      if (stripDrag.moved) { stripDrag.moved = false; return; }
       openLightbox(openBtn.getAttribute('data-open-work'));
       return;
     }
