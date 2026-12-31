@@ -229,6 +229,7 @@
     }
     bindFieldHover(root);
     updateStripBar();
+    requestAnimationFrame(updateStripBar);
     resetCursorState();
   }
 
@@ -269,8 +270,14 @@
   var galleryEl = $('#galleryGrid');
   function updateStripBar() {
     var bar = $('#stripBar');
-    if (!galleryEl || !bar || activeView !== 'strip') return;
+    var stripNav = $('#stripNav');
+    if (!galleryEl || !bar) return;
+    if (activeView !== 'strip') {
+      if (stripNav) stripNav.classList.remove('is-on');
+      return;
+    }
     var max = galleryEl.scrollWidth - galleryEl.clientWidth;
+    if (stripNav) stripNav.classList.toggle('is-on', max > 4);
     var pct = max > 0 ? (galleryEl.scrollLeft / max) * 400 : 0;
     bar.style.transform = 'translateX(' + pct.toFixed(1) + '%)';
   }
@@ -653,7 +660,7 @@
     window.scrollTo(0, 0);
     if (hdr) hdr.classList.remove('is-compact');
     if (ctrl) ctrl.classList.remove('is-stuck');
-    if (next === 'work') updateStripBar();
+    if (next === 'work') { updateStripBar(); requestAnimationFrame(updateStripBar); }
     resetCursorState();
   }
 
@@ -683,6 +690,7 @@
     }
   }, { passive: true });
 
+  window.addEventListener('resize', updateStripBar, { passive: true });
   window.addEventListener('popstate', function () {
     setPage(pageFromHash(), { pushHash: false, animate: true });
   });
