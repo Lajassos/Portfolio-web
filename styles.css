@@ -86,7 +86,7 @@ ul, ol { list-style: none; }
 .menu { position: fixed; inset: 0; z-index: 39; background: var(--paper); padding: calc(var(--hdr) + 28px) var(--m) var(--m); display: flex; flex-direction: column; justify-content: space-between; opacity: 0; pointer-events: none; transition: opacity var(--t-ui) var(--ease); overflow-y: auto; }
 .menu[hidden] { display: none; }
 .menu.is-open { opacity: 1; pointer-events: auto; }
-.menu nav { display: flex; flex-direction: column; gap: 6px; font-size: 32px; line-height: 1.14; letter-spacing: -0.02em; }
+.menu nav { display: flex; flex-direction: column; gap: 4px; font-size: clamp(22px, 5.2vw, 30px); line-height: 1.16; letter-spacing: -0.02em; }
 .menu nav a { padding: 4px 0; display: inline-flex; align-items: baseline; gap: 10px; align-self: flex-start; color: var(--ink-2); transition: color var(--t-fast) var(--ease); }
 .menu nav a:hover, .menu nav a.is-on { color: var(--ink); }
 .menu nav a.is-on::before { content: "( "; }
@@ -305,6 +305,7 @@ ul, ol { list-style: none; }
 .pillars-grid p { color: var(--ink-2); font-size: 14px; line-height: 1.48; margin-bottom: 16px; }
 .pillars-grid .pdeliv { margin-top: auto; margin-bottom: 0; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--ink); font-size: 13px; }
 .pillars-grid article:hover p { color: var(--ink); }
+@media (min-width: 961px) { .pillars-grid .pdeliv { min-height: calc(5 * 1.48em + 14px); } }
 @media (max-width: 960px) { .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .pillars-grid { grid-template-columns: 1fr; } .pillars-grid h3 { margin-top: 14px; } }
 
