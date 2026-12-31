@@ -172,7 +172,7 @@ window.PORTFOLIO_DATA = {
       badge: 'Concept project, self-initiated',
       title: 'Fashion content explorations',
       subtitle: 'Four separate art directions rather than one brand identity.',
-      brief: 'Hypothetical brief: Try four visual moods for independent fashion and streetwear pages on Instagram and Facebook. The goal was to test how type, color blocking, and swipe cues change the feel of a drop, a styling post, and an editorial carousel.',
+      brief: 'Try four visual moods for independent fashion and streetwear pages on Instagram and Facebook. The goal was to test how type, color blocking, and swipe cues change the feel of a drop, a styling post, and an editorial carousel.',
       audience: 'Shoppers aged 18–30 who discover independent clothing labels through Instagram Explore, saves, and story shares.',
       goal: 'Practice building clear first frames with strong hierarchy so a viewer gets the point in under two seconds on a phone screen.',
       pillars: [
@@ -212,7 +212,7 @@ window.PORTFOLIO_DATA = {
       badge: 'Concept project, self-initiated',
       title: 'Skincare routine education',
       subtitle: 'Two educational layouts built for clarity on phone screens.',
-      brief: 'Hypothetical brief: Design straightforward Instagram and Facebook skincare graphics for an everyday skincare label that wants to teach simple routine order without overwhelming shoppers with jargon.',
+      brief: 'Design straightforward Instagram and Facebook skincare graphics for an everyday skincare label that wants to teach simple routine order without overwhelming shoppers with jargon.',
       audience: 'Skincare beginners aged 18–35 looking for clear hydration, exfoliation, and barrier care tips they can save and check later.',
       goal: 'Turn basic skincare steps into clean, scannable graphics that encourage saves, screenshots, and routine questions in the comments.',
       pillars: [
