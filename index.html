@@ -95,36 +95,42 @@
   <a class="skip" href="#view">Skip to content</a>
 
   <header class="hdr" id="hdr">
-    <a class="logo" href="#top" aria-label="Aiman Index">
+    <a class="logo" href="#top" data-nav="top" aria-label="Aiman Home">
       <img class="logo__img" src="src/assets/images/aiman-logo.webp" alt="Aiman." width="160" height="106">
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#work">Designs</a>
-      <a href="#projects">Projects</a>
-      <a href="#calendar">Calendar</a>
-      <a href="#lab">Lab</a>
-      <a href="#packages">Packages</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
+      <a href="#top" data-nav="top">Home</a>
+      <a href="#work" data-nav="work">Designs</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#calendar" data-nav="calendar">Calendar</a>
+      <a href="#lab" data-nav="lab">Lab</a>
+      <a href="#process" data-nav="process">Process</a>
+      <a href="#packages" data-nav="packages">Packages</a>
+      <a href="#tools" data-nav="tools">Tools</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
     </nav>
     <div class="hdr__right">
-      <a class="hdr__cta" href="#contact">Ask for a quote <span aria-hidden="true">→</span></a>
+      <a class="hdr__cta" href="#contact" data-nav="contact">Ask for a quote <span aria-hidden="true">→</span></a>
     </div>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
   </header>
 
   <div class="menu" id="menu" hidden>
     <nav aria-label="Mobile">
-      <a href="#work">Selected Designs</a>
-      <a href="#projects">Concept Projects</a>
-      <a href="#calendar">7-Day Calendar</a>
-      <a href="#lab">Caption Lab</a>
-      <a href="#process">How I Work</a>
-      <a href="#packages">Starter Packages</a>
-      <a href="#tools">Tools</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Ask for a quote →</a>
+      <a href="#top" data-nav="top">Home</a>
+      <a href="#work" data-nav="work">Selected Designs</a>
+      <a href="#projects" data-nav="projects">Concept Projects</a>
+      <a href="#calendar" data-nav="calendar">7-Day Calendar</a>
+      <a href="#lab" data-nav="lab">Caption Lab</a>
+      <a href="#process" data-nav="process">How I Work</a>
+      <a href="#packages" data-nav="packages">Starter Packages</a>
+      <a href="#tools" data-nav="tools">Tools</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+      <a href="#contact" data-nav="contact">Ask for a quote →</a>
     </nav>
     <p class="menu__foot">
       <a class="ul" href="mailto:aimansmmanager@gmail.com">aimansmmanager@gmail.com</a> ·
@@ -134,8 +140,9 @@
   </div>
 
   <main id="view" class="view" tabindex="-1">
-    <!-- 1. Hero -->
-    <section class="hero" id="top" aria-labelledby="heroHeading">
+    <!-- 1. Home (Hero + Featured Collage) -->
+    <div class="page-view is-active" id="top" data-page="top">
+    <section class="hero" aria-labelledby="heroHeading">
       <div class="grid12 hero__top t-meta">
         <div class="hero__coords">
           <div class="lbl">Location</div>
@@ -173,9 +180,10 @@
       </div>
       <div class="field" data-view="mosaic" id="heroCollage" aria-label="Four selected designs"></div>
     </div>
+    </div>
 
     <!-- 2. Selected Designs (Original sticky ctrl + blist + dbox + kinetic field) -->
-    <section id="work" aria-labelledby="workHeading" style="padding-top: 64px;">
+    <section class="page-view page-view--work" id="work" data-page="work" aria-labelledby="workHeading" hidden>
       <div class="ctrl grid12" id="workCtrl">
         <div class="ctrl__title lbl" id="workHeading" role="heading" aria-level="2">01 · Selected Designs</div>
         <div class="ctrl__filters blist" id="galleryFilters" role="group" aria-label="Filter designs by format"></div>
@@ -201,7 +209,7 @@
     </section>
 
     <!-- 3. Concept Projects -->
-    <section class="sec rv" id="projects" aria-labelledby="projectsHeading">
+    <section class="page-view sec rv" id="projects" data-page="projects" aria-labelledby="projectsHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="projectsHeading" role="heading" aria-level="2">02 · Concept Projects</div>
         <div class="sec__intro">
@@ -212,7 +220,7 @@
     </section>
 
     <!-- 4. Sample 7-Day Content Calendar -->
-    <section class="sec rv" id="calendar" aria-labelledby="calendarHeading">
+    <section class="page-view sec rv" id="calendar" data-page="calendar" aria-labelledby="calendarHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="calendarHeading" role="heading" aria-level="2">03 · 7-Day Calendar</div>
         <div class="sec__intro">
@@ -224,7 +232,7 @@
     </section>
 
     <!-- 5. Hooks and Captions Lab -->
-    <section class="sec rv" id="lab" aria-labelledby="labHeading">
+    <section class="page-view sec rv" id="lab" data-page="lab" aria-labelledby="labHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="labHeading" role="heading" aria-level="2">04 · Caption Lab</div>
         <div class="sec__intro">
@@ -236,7 +244,7 @@
     </section>
 
     <!-- 6. How I Work -->
-    <section class="sec rv" id="process" aria-labelledby="processHeading">
+    <section class="page-view sec rv" id="process" data-page="process" aria-labelledby="processHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="processHeading" role="heading" aria-level="2">05 · How I Work</div>
         <div class="sec__intro">
@@ -247,7 +255,7 @@
     </section>
 
     <!-- 7. Starter Packages -->
-    <section class="sec rv" id="packages" aria-labelledby="packagesHeading">
+    <section class="page-view sec rv" id="packages" data-page="packages" aria-labelledby="packagesHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="packagesHeading" role="heading" aria-level="2">06 · Starter Packages</div>
         <div class="sec__intro">
@@ -258,7 +266,7 @@
     </section>
 
     <!-- 8. Tools -->
-    <section class="sec rv" id="tools" aria-labelledby="toolsHeading">
+    <section class="page-view sec rv" id="tools" data-page="tools" aria-labelledby="toolsHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="toolsHeading" role="heading" aria-level="2">07 · Tools</div>
         <div class="sec__intro">
@@ -269,7 +277,7 @@
     </section>
 
     <!-- 9. About -->
-    <section class="sec rv" id="about" aria-labelledby="aboutSectionHeading">
+    <section class="page-view sec rv" id="about" data-page="about" aria-labelledby="aboutSectionHeading" hidden>
       <div class="grid12 about-grid">
         <div class="sec__lbl lbl" id="aboutSectionHeading" role="heading" aria-level="2">08 · About</div>
         <div class="about-lead">
@@ -285,7 +293,7 @@
     </section>
 
     <!-- 10. FAQ -->
-    <section class="sec rv" id="faq" aria-labelledby="faqHeading">
+    <section class="page-view sec rv" id="faq" data-page="faq" aria-labelledby="faqHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="faqHeading" role="heading" aria-level="2">09 · FAQ</div>
         <div class="faq__list" id="faqList"></div>
@@ -293,7 +301,7 @@
     </section>
 
     <!-- 10b. Contact -->
-    <section class="contact-sec rv" id="contact" aria-labelledby="contactHeading">
+    <section class="page-view contact-sec rv" id="contact" data-page="contact" aria-labelledby="contactHeading" hidden>
       <div class="grid12">
         <div class="sec__lbl lbl" id="contactHeading" role="heading" aria-level="2">10 · Contact</div>
         <div class="contact-body">
