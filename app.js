@@ -587,47 +587,94 @@
     });
   }
 
-  function initReveals() {
-    var nodes = $$('.rv');
-    if (RM || !('IntersectionObserver' in window)) {
-      nodes.forEach(function (n) { n.classList.add('is-in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.04 });
-    nodes.forEach(function (n) { io.observe(n); });
-  }
+  /* =========================================================
+     SINGLE-VIEW PAGE SWITCHER (tap menu/nav to view one section at a time)
+     ========================================================= */
+  var PAGES = ['top', 'work', 'projects', 'calendar', 'lab', 'process', 'packages', 'tools', 'about', 'faq', 'contact'];
+  var pageViews = $$('.page-view[data-page]');
+  var allNavLinks = $$('[data-nav]');
+  var activePage = 'top';
+  var pageEnterTimer = null;
 
-  /* Sticky ctrl border, compact header & active nav link */
-  var hdr = $('#hdr'), ctrl = $('#workCtrl');
-  var navLinks = $$('.nav a[href^="#"]');
-  var navTargets = navLinks.map(function (a) {
-    return { link: a, el: $(a.getAttribute('href')) };
-  }).filter(function (x) { return x.el; });
+  function revealActivePage() {
+    var activeEl = $('.page-view[data-page="' + activePage + '"]');
+    if (!activeEl) return;
+    if (activeEl.classList.contains('rv')) activeEl.classList.add('is-in');
+    $$('.rv', activeEl).forEach(function (n) { n.classList.add('is-in'); });
+  }
 
   function updateNavActive() {
-    if (!navTargets.length) return;
-    var offset = (hdr ? hdr.offsetHeight : 62) + 80;
-    var y = window.scrollY + offset;
-    var current = null;
-    for (var i = 0; i < navTargets.length; i++) {
-      if (navTargets[i].el.offsetTop <= y) current = navTargets[i].link;
-    }
-    navLinks.forEach(function (a) { a.classList.toggle('is-on', a === current); });
+    allNavLinks.forEach(function (a) {
+      var isLogo = a.classList.contains('logo');
+      if (isLogo) return;
+      var on = a.getAttribute('data-nav') === activePage;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
   }
 
+  function setPage(pageId, opts) {
+    opts = opts || {};
+    var next = PAGES.indexOf(pageId) !== -1 ? pageId : 'top';
+    activePage = next;
+
+    pageViews.forEach(function (el) {
+      var isTarget = el.getAttribute('data-page') === next;
+      el.hidden = !isTarget;
+      el.classList.toggle('is-active', isTarget);
+      el.classList.remove('is-entering');
+    });
+
+    var activeEl = $('.page-view[data-page="' + next + '"]');
+    if (activeEl) {
+      if (activeEl.classList.contains('rv')) activeEl.classList.add('is-in');
+      $$('.rv', activeEl).forEach(function (n) { n.classList.add('is-in'); });
+      if (opts.animate && !RM) {
+        void activeEl.offsetWidth;
+        activeEl.classList.add('is-entering');
+        clearTimeout(pageEnterTimer);
+        pageEnterTimer = setTimeout(function () { activeEl.classList.remove('is-entering'); }, 280);
+      }
+    }
+
+    updateNavActive();
+    if (opts.pushHash) {
+      var newUrl = next === 'top'
+        ? (window.location.pathname + window.location.search)
+        : ('#' + next);
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ page: next }, '', newUrl);
+      } else {
+        window.location.hash = next === 'top' ? '' : next;
+      }
+    }
+
+    window.scrollTo(0, 0);
+    if (hdr) hdr.classList.remove('is-compact');
+    if (ctrl) ctrl.classList.remove('is-stuck');
+    if (next === 'work') updateStripBar();
+    resetCursorState();
+  }
+
+  function pageFromHash() {
+    var h = (window.location.hash || '').replace(/^#/, '');
+    return PAGES.indexOf(h) !== -1 ? h : 'top';
+  }
+
+  function initReveals() {
+    revealActivePage();
+  }
+
+  /* Sticky ctrl border & compact header */
+  var hdr = $('#hdr'), ctrl = $('#workCtrl');
   var scrollTicking = false;
   function onScrollFrame() {
     scrollTicking = false;
     if (hdr) hdr.classList.toggle('is-compact', window.scrollY > 40);
-    if (ctrl) ctrl.classList.toggle('is-stuck', ctrl.getBoundingClientRect().top <= (hdr ? hdr.offsetHeight + 2 : 64));
-    updateNavActive();
+    if (ctrl && activePage === 'work') {
+      ctrl.classList.toggle('is-stuck', ctrl.getBoundingClientRect().top <= (hdr ? hdr.offsetHeight + 2 : 64));
+    }
   }
   window.addEventListener('scroll', function () {
     if (!scrollTicking) {
@@ -635,7 +682,14 @@
       requestAnimationFrame(onScrollFrame);
     }
   }, { passive: true });
-  updateNavActive();
+
+  window.addEventListener('popstate', function () {
+    setPage(pageFromHash(), { pushHash: false, animate: true });
+  });
+  window.addEventListener('hashchange', function () {
+    var target = pageFromHash();
+    if (target !== activePage) setPage(target, { pushHash: false, animate: true });
+  });
 
   /* Global clicks */
   var menuBtn = $('#menuBtn'), menu = $('#menu'), menuCloseTimer = null;
@@ -651,7 +705,7 @@
       menuCloseTimer = setTimeout(function () { menu.hidden = true; }, RM ? 10 : 220);
     }
     menuBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
-    menuBtn.textContent = next ? 'Close' : 'Menu';
+    menuBtn.setAttribute('aria-label', next ? 'Close menu' : 'Open menu');
     document.documentElement.classList.toggle('is-modal', next);
     document.body.classList.toggle('is-modal', next);
   }
@@ -699,6 +753,19 @@
       var msgBox = $('#contactMessage');
       if (msgBox && !msgBox.value.trim()) msgBox.value = quoteBtn.getAttribute('data-quote-msg');
     }
+    var pageLink = e.target.closest('a[href^="#"]');
+    if (pageLink) {
+      var targetId = (pageLink.getAttribute('href') || '').replace(/^#/, '');
+      if (PAGES.indexOf(targetId) !== -1) {
+        e.preventDefault();
+        toggleMenu(false);
+        if (targetId !== activePage) {
+          setPage(targetId, { pushHash: true, animate: true });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+    }
   });
 
   document.addEventListener('keydown', function (e) {
@@ -720,6 +787,7 @@
   renderTools();
   renderAbout();
   renderFaq();
+  setPage(pageFromHash(), { pushHash: false, animate: false });
   initCursor();
   runLoader(initReveals);
 })();
